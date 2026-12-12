@@ -67,3 +67,19 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 }
 
 .chart, .mini, .geo-plot { min-width: 0; max-width: 100%; overflow: hidden; }
+
+.expanded-map {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  border: 0;
+  border-radius: 0;
+}
+.expanded-map #reliefViewport, .expanded-map .geo-plot {
+  height: 100%;
+}
+.expanded-map #gisFullscreen {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+}

@@ -42,14 +42,44 @@ function stationDetail(name) {
   $('stationDetail').textContent = details.join('\n');
 }
 
-function fullScreen(element) {
-  const operation = document.fullscreenElement ? document.exitFullscreen() : element.requestFullscreen();
-  operation.catch(() => {});
+const fullScreenControls = [
+  [$('reliefViewport').parentElement, $('reliefFullscreen'), 'Fullscreen'],
+  [$('gis').parentElement, $('gisFullscreen'), 'Fullscreen map'],
+];
+
+function updateFullScreen() {
+  for (const [frame, button, label] of fullScreenControls) {
+    const active = document.fullscreenElement === frame || frame.classList.contains('expanded-map');
+    button.setAttribute('aria-pressed', String(active));
+    button.textContent = active ? 'Exit fullscreen' : label;
+  }
+  if (mapDrawn && activeView === 'stations') requestAnimationFrame(() => Plotly.Plots.resize($('gis')));
 }
-$('gisFullscreen').onclick = () => fullScreen($('gis').parentElement);
-$('reliefFullscreen').onclick = () => fullScreen($('reliefViewport').parentElement);
-document.addEventListener('fullscreenchange', () => {
-  if (mapDrawn && activeView === 'stations') Plotly.Plots.resize($('gis'));
+
+function closeExpandedMaps() {
+  for (const [frame] of fullScreenControls) frame.classList.remove('expanded-map');
+  updateFullScreen();
+}
+
+async function fullScreen(frame) {
+  if (document.fullscreenElement === frame) {
+    await document.exitFullscreen();
+  } else if (frame.classList.contains('expanded-map')) {
+    closeExpandedMaps();
+  } else {
+    try {
+      await frame.requestFullscreen();
+    } catch {
+      frame.classList.add('expanded-map');
+    }
+  }
+  updateFullScreen();
+}
+
+for (const [frame, button] of fullScreenControls) button.onclick = () => fullScreen(frame);
+document.addEventListener('fullscreenchange', updateFullScreen);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeExpandedMaps();
 });
 
 const viewport = $('reliefViewport');
@@ -204,6 +234,7 @@ function renderPublic(v) {
 }
 function updateView() {
   const v = location.hash.slice(1);
+  closeExpandedMaps();
   activeView = Object.hasOwn(descriptions, v) ? v : 'overview';
   renderView(activeView);
   document.querySelectorAll('[data-view]').forEach(button => {
