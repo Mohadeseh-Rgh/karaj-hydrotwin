@@ -60,8 +60,6 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 #file { max-width: 100%; }
 .card[data-go] { text-align: start; font-weight: normal; }
 @media(max-width:760px) {
-  nav { display: flex; overflow-x: auto; flex-wrap: nowrap; }
-  nav button { flex: none; }
   .relief-controls { top: 5px; right: 5px; gap: 4px; }
   .relief-controls button { padding: 6px 8px; }
 }
@@ -82,4 +80,59 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   position: absolute;
   bottom: 10px;
   right: 10px;
+}
+
+/* Keep navigation, cards and plots within the document's vertical flow. */
+.dashboard-shell {
+  display: grid;
+  grid-template-columns: minmax(180px, 216px) minmax(0, 1fr);
+  max-width: 1480px;
+  margin-inline: auto;
+  align-items: start;
+}
+.dashboard-content,
+.dashboard-content > .main { min-width: 0; width: 100%; }
+.dashboard-shell nav {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding: 16px 10px;
+  border-bottom: 0;
+}
+.dashboard-shell nav button { width: 100%; text-align: start; white-space: normal; }
+.grid, .layout, .layout.detail, .layout > .col:last-child, .panelbottom, .clim {
+  grid-template-columns: minmax(0, 1fr);
+}
+.layout > .col:last-child { grid-column: auto; }
+.layout > .col { display: contents; }
+.layout > .col > section { min-width: 0; }
+.clim { gap: 16px; }
+.clim > div { min-width: 0; }
+.clim .mini { height: 176px; }
+.bar > *, input, select, textarea { min-width: 0; max-width: 100%; }
+.chart, .mini, .geo-plot { width: 100%; contain: inline-size; }
+.table-wrap { overflow-x: clip; }
+.table-wrap table { table-layout: fixed; }
+.table-wrap th, .table-wrap td, #previewTable td {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.status { overflow-wrap: anywhere; }
+#reliefViewport { scrollbar-width: none; }
+#reliefViewport::-webkit-scrollbar { display: none; }
+@media (max-width: 760px) {
+  .dashboard-shell { grid-template-columns: minmax(0, 1fr); }
+  .dashboard-shell nav { position: static; overflow: visible; padding: 8px 12px; }
+  header .tag { white-space: normal; }
+  .table-wrap table, .table-wrap tbody, .table-wrap tr { display: block; }
+  .table-wrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .table-wrap tbody tr { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .table-wrap td {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 8px;
+    padding: 4px 0;
+    border: 0;
+  }
+  .table-wrap td::before { content: attr(data-label); color: var(--muted); }
 }

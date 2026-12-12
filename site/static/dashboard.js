@@ -8,6 +8,24 @@ const scenarios = new Map();
 const chartLayout = {...theme, margin:{l:44,r:16,t:16,b:44}};
 const asset = name => 'static/assets/' + name;
 
+function renderVisiblePlot(id, data, layout) {
+  const target = $(id);
+  if (!target.clientWidth) return Promise.resolve();
+  return Plotly.react(target, data, {...layout,autosize:true}, cfg);
+}
+
+const plotWidths = new WeakMap();
+const plotObserver = new ResizeObserver(entries => {
+  for (const entry of entries) {
+    const plot = entry.target;
+    const width = Math.round(entry.contentRect.width);
+    if (!width || plotWidths.get(plot) === width) continue;
+    plotWidths.set(plot, width);
+    if (plot.classList.contains('js-plotly-plot')) Plotly.Plots.resize(plot);
+  }
+});
+document.querySelectorAll('.chart,.mini,.geo-plot').forEach(plot => plotObserver.observe(plot));
+
 function recordScenario(output) {
   const key = JSON.stringify([output.issue, output.mask, output.duration, output.cost, output.receipt, output.restored]);
   scenarios.set(key, {
@@ -146,7 +164,7 @@ async function loadMap() {
   if (mapDrawn) { Plotly.Plots.resize($('gis')); return; }
   try {
     const data = await api(asset('KAHT_stations_WGS84.geojson'));
-    stationFeatures = data.features;
+    stationFeatures = data.features.filter(feature => feature.properties.name !== 'Morud');
     const layerSpecs = [['upstream_basins.geojson', 'Watersheds', '#629eb5'],
       ['stream_segments.geojson', 'Drainage', '#4779a5']];
     const traces = workspaceReady ? await Promise.all(layerSpecs.map(async ([name, label, color]) => {
@@ -158,13 +176,16 @@ async function loadMap() {
     traces.push({
       x: coordinates.map(point => point[0]), y: coordinates.map(point => point[1]),
       customdata:names, text:names, hovertemplate:'%{text}<extra></extra>', type:'scatter',
-      mode:'markers+text', textposition:['top right','bottom right','top left','bottom left'],
-      marker:{size:13,color:['#36e2d9','#67bcf4','#ffca77','#f6f7f9'],line:{color:'#102437',width:2}},
+      mode:'markers',
+      marker:{size:13,color:['#36e2d9','#ffca77','#f6f7f9'],line:{color:'#102437',width:2}},
       name:'Stations and dam',
     });
     await Plotly.newPlot('gis', traces, {...chartLayout, dragmode:'pan', hovermode:'closest', showlegend:workspaceReady,
-      xaxis:{...theme.xaxis,title:'East of dam (km)'},
-      yaxis:{...theme.yaxis,title:'North of dam (km)',scaleanchor:'x',scaleratio:1}},
+      margin:{l:58,r:14,t:46,b:50},
+      legend:{orientation:'h',x:0,y:1.08,font:{size:10}},
+      xaxis:{...theme.xaxis,type:'linear',title:'East of dam (km)',nticks:6,automargin:true,constrain:'domain'},
+      yaxis:{...theme.yaxis,type:'linear',title:'North of dam (km)',nticks:7,automargin:true,
+        scaleanchor:'x',scaleratio:1,constrain:'domain'}},
       {...cfg, displayModeBar:true, scrollZoom:true, modeBarButtonsToRemove:['select2d','lasso2d','toImage']});
     $('gis').on('plotly_click', event => {
       const name = event.points.find(point => point.customdata)?.customdata;
