@@ -1,0 +1,20 @@
+{
+  "crps": {
+    "rbpf": 1.926,
+    "gaussian": 2.305
+  },
+  "policy": [
+    {
+      "Scenario": "Multi blackout",
+      "Risk": 0.081114,
+      "EVSI": 0.08441,
+      "Holm-adjusted p": 0.71875
+    },
+    {
+      "Scenario": "Sira outage",
+      "Risk": 0.089358,
+      "EVSI": 0.088159,
+      "Holm-adjusted p": 0.25
+    }
+  ]
+}

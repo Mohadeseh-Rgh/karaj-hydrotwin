@@ -1,0 +1,69 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.156667,
+          36.023333
+        ]
+      },
+      "properties": {
+        "name": "Sira",
+        "station_id": "41-101",
+        "source": "KAHT project metadata",
+        "verification": "literature corroborated approximately"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.150833,
+          36.015
+        ]
+      },
+      "properties": {
+        "name": "Morud",
+        "station_id": "41-935",
+        "source": "KAHT project metadata",
+        "verification": "literature corroborated approximately"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.1475,
+          36.0175
+        ]
+      },
+      "properties": {
+        "name": "Nashtarud",
+        "station_id": "41-987",
+        "source": "KAHT project metadata",
+        "verification": "project record; independent QC pending"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.090833,
+          35.956667
+        ]
+      },
+      "properties": {
+        "name": "Amir Kabir Dam",
+        "station_id": null,
+        "source": "KAHT project metadata",
+        "verification": "project record; independent QC pending"
+      }
+    }
+  ]
+}

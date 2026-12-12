@@ -1,0 +1,69 @@
+body { font-family: system-ui, sans-serif; }
+header { background: #10283b; }
+nav { background: #0b1f31; }
+nav button[aria-current="page"] { color: var(--teal); }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+.card { background: linear-gradient(135deg, #132c40ed, #0d2236e8); }
+.view-title { font-size: clamp(1.55rem, 3vw, 2.15rem); }
+.relief-card { margin-bottom: 14px; }
+.relief-frame, .geo-frame {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #081722;
+}
+.relief-frame:fullscreen, .geo-frame:fullscreen { border: 0; border-radius: 0; }
+#reliefViewport {
+  aspect-ratio: 16 / 9;
+
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.relief-frame:fullscreen #reliefViewport { height: 100%; max-height: none; }
+#reliefViewport.zoomed { cursor: grab; touch-action: none; }
+#reliefViewport.panning { cursor: grabbing; }
+#reliefViewport img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  user-select: none;
+}
+.relief-controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+}
+.relief-controls button, #gisFullscreen { background: #071a2bea; }
+.relief-caption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 10px;
+  gap: 10px;
+}
+.relief-caption p { margin: 0; color: var(--muted); }
+.geo-frame .geo-plot { height: clamp(325px, 50vh, 540px); }
+.geo-frame:fullscreen .geo-plot { height: 100%; }
+#gisFullscreen { display: block; margin: 8px; }
+.geo-frame:fullscreen #gisFullscreen { position: absolute; bottom: 10px; right: 10px; }
+#accessPanel { margin: 12px auto; }
+#publicNotice p { margin: 0; color: var(--muted); }
+#file { max-width: 100%; }
+.card[data-go] { text-align: start; font-weight: normal; }
+@media(max-width:760px) {
+  nav { display: flex; overflow-x: auto; flex-wrap: nowrap; }
+  nav button { flex: none; }
+  .relief-controls { top: 5px; right: 5px; gap: 4px; }
+  .relief-controls button { padding: 6px 8px; }
+}
+
+.chart, .mini, .geo-plot { min-width: 0; max-width: 100%; overflow: hidden; }

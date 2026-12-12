@@ -1,0 +1,239 @@
+const staticRelease = document.documentElement.dataset.release === 'public';
+let workspaceReady = false;
+let activeView = 'overview';
+let stationFeatures = [];
+let mapDrawn = false;
+const scenarios = new Map();
+
+const chartLayout = {...theme, margin:{l:44,r:16,t:16,b:44}};
+const asset = name => 'static/assets/' + name;
+
+function recordScenario(output) {
+  const key = JSON.stringify([output.issue, output.mask, output.duration, output.cost, output.receipt, output.restored]);
+  scenarios.set(key, {
+    'Issue date': output.issue,
+    'Availability mask': output.mask,
+    'Days': output.duration,
+    'Simulated receipt': output.restored < 0 ? 'None' : output.stations[output.restored].name,
+    'Acquisition cost': output.cost,
+    'Receipt probability': pct(output.receipt),
+    'H7 median (m³/s)': output.median[6],
+    'H7 exceedance': pct(output.prob[6]),
+    'Bayes risk': output.risk,
+  });
+  if (scenarios.size > 20) scenarios.delete(scenarios.keys().next().value);
+  showTable('scenarioTable', [...scenarios.values()].filter(row => row['Issue date'] === output.issue));
+}
+
+function stationDetail(name) {
+  selectedStation = name;
+  const feature = stationFeatures.find(f => f.properties.name === name);
+  if (!feature) return;
+  const {station_id, verification} = feature.properties;
+  const [lon, lat] = feature.geometry.coordinates;
+  const data = out?.stations.find(item => item.name === name);
+  const details = [name, station_id, lat.toFixed(6) + '° N, ' + lon.toFixed(6) + '° E', verification].filter(Boolean);
+  if (!station_id) details.push('Upstream watershed area: 849.39 km²');
+  else if (data) {
+    details.push('Observation at issue: ' + (data.available ? 'available' : 'missing'));
+    details.push('Last flow: ' + fmt(data.last_q) + ' m³/s', 'Age: ' + (data.age ?? '—') + ' days');
+    details.push('Model-inferred contamination: ' + pct(data.contamination));
+  } else details.push(workspaceReady ? 'Run a forecast for observation diagnostics.' : 'Observation diagnostics require a research workspace.');
+  $('stationDetail').textContent = details.join('\n');
+}
+
+function fullScreen(element) {
+  const operation = document.fullscreenElement ? document.exitFullscreen() : element.requestFullscreen();
+  operation.catch(() => {});
+}
+$('gisFullscreen').onclick = () => fullScreen($('gis').parentElement);
+$('reliefFullscreen').onclick = () => fullScreen($('reliefViewport').parentElement);
+document.addEventListener('fullscreenchange', () => {
+  if (mapDrawn && activeView === 'stations') Plotly.Plots.resize($('gis'));
+});
+
+const viewport = $('reliefViewport');
+const relief = viewport.querySelector('img');
+let zoom = 1;
+function zoomRelief(value) {
+  const x = (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth;
+  const y = (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight;
+  zoom = Math.max(1, Math.min(4, value));
+  relief.style.width = zoom * 100 + '%';
+  viewport.classList.toggle('zoomed', zoom > 1);
+  viewport.scrollTo(zoom === 1 ? 0 : x * viewport.scrollWidth - viewport.clientWidth / 2,
+    zoom === 1 ? 0 : y * viewport.scrollHeight - viewport.clientHeight / 2);
+  $('reliefIn').disabled = zoom >= 4;
+  $('reliefOut').disabled = zoom === 1;
+}
+$('reliefIn').onclick = () => zoomRelief(zoom * 1.4);
+$('reliefOut').onclick = () => zoomRelief(zoom / 1.4);
+$('reliefReset').onclick = () => zoomRelief(1);
+let dragStart;
+viewport.onpointerdown = event => {
+  if (zoom === 1 || event.button !== 0) return;
+  viewport.setPointerCapture(event.pointerId);
+  dragStart = [event.clientX, event.clientY, viewport.scrollLeft, viewport.scrollTop];
+  viewport.classList.add('panning');
+};
+viewport.onpointermove = event => {
+  if (!dragStart) return;
+  viewport.scrollTo(dragStart[2] - event.clientX + dragStart[0], dragStart[3] - event.clientY + dragStart[1]);
+};
+viewport.onlostpointercapture = () => {
+  dragStart = null;
+  viewport.classList.remove('panning');
+};
+zoomRelief(1);
+
+// Local equirectangular projection in kilometers, centered at the dam.
+// The approved shaded relief is displayed independently of this coordinate plot.
+function project([longitude, latitude]) {
+  return [(longitude - 51.090833) * 111.195 * Math.cos(35.956667 * Math.PI / 180),
+    (latitude - 35.956667) * 111.195];
+}
+
+function layerTrace(features, name, color) {
+  const x = [], y = [];
+  function addLine(coordinates) {
+    for (const position of coordinates) {
+      const [east, north] = project(position);
+      x.push(east);
+      y.push(north);
+    }
+    x.push(null);
+    y.push(null);
+  }
+  for (const {geometry} of features) {
+    if (!geometry) continue;
+    if (geometry.type === 'LineString') addLine(geometry.coordinates);
+    if (geometry.type === 'Polygon' || geometry.type === 'MultiLineString') geometry.coordinates.forEach(addLine);
+    if (geometry.type === 'MultiPolygon') geometry.coordinates.forEach(polygon => polygon.forEach(addLine));
+  }
+  return {x, y, name, type:'scattergl', mode:'lines', line:{color,width:1}, hoverinfo:'skip'};
+}
+async function loadMap() {
+  if (mapDrawn) { Plotly.Plots.resize($('gis')); return; }
+  try {
+    const data = await api(asset('KAHT_stations_WGS84.geojson'));
+    stationFeatures = data.features;
+    const layerSpecs = [['upstream_basins.geojson', 'Watersheds', '#629eb5'],
+      ['stream_segments.geojson', 'Drainage', '#4779a5']];
+    const traces = workspaceReady ? await Promise.all(layerSpecs.map(async ([name, label, color]) => {
+      const layer = await api('/api/gis/' + name);
+      return layerTrace(layer.features, label, color);
+    })) : [];
+    const coordinates = stationFeatures.map(feature => project(feature.geometry.coordinates));
+    const names = stationFeatures.map(feature => feature.properties.name);
+    traces.push({
+      x: coordinates.map(point => point[0]), y: coordinates.map(point => point[1]),
+      customdata:names, text:names, hovertemplate:'%{text}<extra></extra>', type:'scatter',
+      mode:'markers+text', textposition:['top right','bottom right','top left','bottom left'],
+      marker:{size:13,color:['#36e2d9','#67bcf4','#ffca77','#f6f7f9'],line:{color:'#102437',width:2}},
+      name:'Stations and dam',
+    });
+    await Plotly.newPlot('gis', traces, {...chartLayout, dragmode:'pan', hovermode:'closest', showlegend:workspaceReady,
+      xaxis:{...theme.xaxis,title:'East of dam (km)'},
+      yaxis:{...theme.yaxis,title:'North of dam (km)',scaleanchor:'x',scaleratio:1}},
+      {...cfg, displayModeBar:true, scrollZoom:true, modeBarButtonsToRemove:['select2d','lasso2d','toImage']});
+    $('gis').on('plotly_click', event => {
+      const name = event.points.find(point => point.customdata)?.customdata;
+      if (name) stationDetail(name);
+    });
+    mapDrawn = true;
+    stationDetail(selectedStation || 'Sira');
+  } catch (error) {
+    $('stationDetail').textContent = 'Could not load the geographic layers. ' + error.message;
+  }
+}
+const dam = document.createElement('button');
+dam.type = 'button';
+dam.dataset.station = 'Amir Kabir Dam';
+dam.textContent = dam.dataset.station;
+document.querySelector('.station-picker').append(dam);
+document.querySelectorAll('[data-station]').forEach(button => {
+  button.onclick = () => stationDetail(button.dataset.station);
+});
+
+const availability = {
+  forecast:'Forecasts and exports require an authenticated research workspace with the frozen model.',
+  decision:'Bayes risk and EVSI/NEVA require an actual forecast. Risk-based acquisition is the development reference.',
+  scenarios:'Outage simulations and scenario comparisons require the frozen model service.',
+  upload:'Validation, upload and inference require an authenticated research workspace.',
+  audit:'The frozen Seasonal RBPF uses 64 particles and a seven-day climate availability lag. Execution history and human overrides are private to each research workspace.',
+};
+async function publicPerformance() {
+  try {
+    const report = await api(asset('r11_approved_summary.json'));
+    Plotly.react('perfChart', [{type:'bar', x:['Seasonal RBPF','Seasonal Gaussian'],
+      y:[report.crps.rbpf,report.crps.gaussian],marker:{color:['#36e2d9','#67bcf4']}}],
+      {...chartLayout, yaxis:{...theme.yaxis,title:'Mean H7 CRPS (m³/s)',rangemode:'tozero'}}, cfg);
+    showTable('policyTable', report.policy);
+    $('perfStatus').textContent = 'R11 seven-scenario forecast mean and exploratory policy results. 2,550 unique issue dates and 54 H7 Q95 events.';
+  } catch (error) { $('perfStatus').textContent = error.message; }
+}
+function renderPublic(v) {
+  document.querySelector('.grid').hidden = true;
+  document.querySelector('.bar').hidden = true;
+  document.querySelector('.panelbottom').hidden = true;
+  $('auditPanel').hidden = true;
+  $('exportPanel').hidden = true;
+  groups.forEach(section => section.hidden = true);
+  if (v === 'stations') groups[0].hidden = false;
+  document.querySelector('.layout').hidden = v !== 'stations';
+  $('publicNotice').hidden = !availability[v];
+  if (availability[v]) {
+    const message = document.createElement('p');
+    message.textContent = availability[v];
+    $('publicNotice').replaceChildren(message);
+  }
+  if (v === 'upload') {
+    const actions = document.createElement('div');
+    actions.className = 'actions extra';
+    for (const [extension, label] of [['csv','CSV'],['xlsx','Excel']]) {
+      const link = document.createElement('a');
+      link.href = staticRelease ? asset('KAHT_daily_upload_template.' + extension) :
+        (extension === 'csv' ? '/api/template' : '/api/template.xlsx');
+      link.download = '';
+      link.textContent = 'Download ' + label + ' template';
+      actions.append(link);
+    }
+    $('publicNotice').append(actions);
+  }
+  if (v === 'performance') publicPerformance();
+}
+function updateView() {
+  const v = location.hash.slice(1);
+  activeView = Object.hasOwn(descriptions, v) ? v : 'overview';
+  renderView(activeView);
+  document.querySelectorAll('[data-view]').forEach(button => {
+    if (button.dataset.view === activeView) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  });
+  $('reliefPanel').hidden = activeView !== 'overview';
+  $('scenarioPanel').hidden = !workspaceReady || activeView !== 'scenarios';
+  if (!workspaceReady) renderPublic(activeView);
+  if (activeView === 'stations') loadMap();
+  window.scrollTo(0, 0);
+}
+function view(v) {
+  if (location.hash === '#' + v) updateView();
+  else location.hash = v;
+}
+document.querySelectorAll('[data-open]').forEach(button => button.onclick = () => view(button.dataset.open));
+window.addEventListener('hashchange', updateView);
+async function boot() {
+  try {
+    if (!staticRelease) {
+      const health = await api('/api/health');
+      workspaceReady = health.authorized;
+      $('accessPanel').hidden = workspaceReady;
+    }
+    updateView();
+    if (workspaceReady) {
+      await meta();
+      await run();
+    }
+  } catch (error) { $('busy').textContent = error.message; }
+}
+boot();
