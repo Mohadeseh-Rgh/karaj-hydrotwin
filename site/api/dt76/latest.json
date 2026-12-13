@@ -1,0 +1,213 @@
+{
+  "schema_version": "1.0",
+  "release": "DT76",
+  "generated_utc": "2026-12-13T19:10:32.457033+00:00",
+  "issue_date": "2026-12-13",
+  "last_observed_discharge": "2025-09-22",
+  "state_anchor_date": "2026-12-06",
+  "forecast_model": "DT74+DT75 XGBoost",
+  "mode": "unvalidated research scenario",
+  "forecast_validated": false,
+  "public_alerts": false,
+  "discharge_unit": "m3/s",
+  "weather_ensemble_members": 31,
+  "weather_source": "Open-Meteo GFS025",
+  "actual_nwp_initialization_verified": false,
+  "interval_definition": "5th and 95th percentiles of weather ensemble only; not calibrated prediction interval",
+  "historical_metrics": {
+    "NSE": 0.81874,
+    "MAE": 2.14919,
+    "RMSE": 4.05749,
+    "period": [
+      "2018-09-23",
+      "2025-09-22"
+    ],
+    "mode": "retrospective simulation with realized meteorology, reused test"
+  },
+  "forcing_bridge_days": {
+    "historical_GFS_proxy": 6
+  },
+  "weather_grid_status": "DT62 inferred grid retained for source compatibility; not independently confirmed",
+  "satellite_observations": {
+    "sentinel2": {
+      "status": "retrieved",
+      "data": [
+        {
+          "unit": "Sira",
+          "date": "2026-12-12",
+          "age_days": 1,
+          "valid_fraction": 0.8256726318655478,
+          "snow_fraction_valid": 0.9116493794592002,
+          "snow_fraction_min": 0.7527239424766714,
+          "snow_fraction_max": 0.9270513106111234,
+          "qa_pass": true,
+          "items": [
+            "S2C_39SVV_20261212_0_L2A",
+            "S2C_39SWV_20261212_0_L2A",
+            "S2C_39SVA_20261212_0_L2A",
+            "S2C_39SWA_20261212_0_L2A"
+          ]
+        },
+        {
+          "unit": "Morud",
+          "date": "2026-12-12",
+          "age_days": 1,
+          "valid_fraction": 0.7515598411798071,
+          "snow_fraction_valid": 0.8584905660377359,
+          "snow_fraction_min": 0.6452070334656835,
+          "snow_fraction_max": 0.8936471922858763,
+          "qa_pass": true,
+          "items": [
+            "S2C_39SVV_20261212_0_L2A",
+            "S2C_39SWV_20261212_0_L2A",
+            "S2C_39SVA_20261212_0_L2A",
+            "S2C_39SWA_20261212_0_L2A"
+          ]
+        },
+        {
+          "unit": "Nashtarud",
+          "date": "2026-12-12",
+          "age_days": 1,
+          "valid_fraction": 0.949608234751882,
+          "snow_fraction_valid": 0.9356091247370976,
+          "snow_fraction_min": 0.8884621293593485,
+          "snow_fraction_max": 0.9388538946074666,
+          "qa_pass": true,
+          "items": [
+            "S2C_39SVV_20261212_0_L2A",
+            "S2C_39SWV_20261212_0_L2A",
+            "S2C_39SVA_20261212_0_L2A",
+            "S2C_39SWA_20261212_0_L2A"
+          ]
+        }
+      ]
+    },
+    "imerg": {
+      "status": "retrieved",
+      "data": {
+        "source": "NASA POWER IMERG",
+        "latest_valid": "2026-09-14",
+        "age_days": 90,
+        "grid_cells": 17,
+        "recent_valid": [
+          {
+            "date": "2026-09-08",
+            "precipitation_mm": 17.802284771163087
+          },
+          {
+            "date": "2026-09-09",
+            "precipitation_mm": 0.014527839030561708
+          },
+          {
+            "date": "2026-09-10",
+            "precipitation_mm": 0.0
+          },
+          {
+            "date": "2026-09-11",
+            "precipitation_mm": 0.0
+          },
+          {
+            "date": "2026-09-12",
+            "precipitation_mm": 0.1588276069317639
+          },
+          {
+            "date": "2026-09-13",
+            "precipitation_mm": 0.055445915831038244
+          },
+          {
+            "date": "2026-09-14",
+            "precipitation_mm": 0.6272002031143794
+          }
+        ],
+        "used_in_DT75": false
+      }
+    }
+  },
+  "satellite_assimilated_into_DT75": false,
+  "forecast": [
+    {
+      "date": "2026-12-14",
+      "lead_days": 1,
+      "median": 5.945378206244043,
+      "q05": 5.855236550004246,
+      "q95": 6.087799858183708,
+      "physics_median": 6.215930215588144,
+      "modeled_SWE_mm": 42.69414469761462,
+      "modeled_melt_mm": 2.7812740983511732,
+      "precipitation_median_mm": 0.48810330708226213,
+      "temperature_median_C": -1.6714049558706123
+    },
+    {
+      "date": "2026-12-15",
+      "lead_days": 2,
+      "median": 5.860763705096891,
+      "q05": 5.780057902825303,
+      "q95": 6.033692332845339,
+      "physics_median": 6.159439689241101,
+      "modeled_SWE_mm": 42.85382542998751,
+      "modeled_melt_mm": 0.020027340015767628,
+      "precipitation_median_mm": 0.5274591163435705,
+      "temperature_median_C": -2.865842205828804
+    },
+    {
+      "date": "2026-12-16",
+      "lead_days": 3,
+      "median": 5.802295212048979,
+      "q05": 5.69955359834299,
+      "q95": 5.963045535551288,
+      "physics_median": 6.0866161327547745,
+      "modeled_SWE_mm": 42.85382542998751,
+      "modeled_melt_mm": 0.0,
+      "precipitation_median_mm": 0.0,
+      "temperature_median_C": -2.9924056781703774
+    },
+    {
+      "date": "2026-12-17",
+      "lead_days": 4,
+      "median": 6.606334385235207,
+      "q05": 6.156323063858432,
+      "q95": 8.077049874332442,
+      "physics_median": 6.826802220899956,
+      "modeled_SWE_mm": 53.20712264377845,
+      "modeled_melt_mm": 1.2964468941456389,
+      "precipitation_median_mm": 16.688877581042927,
+      "temperature_median_C": -2.2831549559740725
+    },
+    {
+      "date": "2026-12-18",
+      "lead_days": 5,
+      "median": 6.767256296105216,
+      "q05": 6.199633626690375,
+      "q95": 8.392288460526778,
+      "physics_median": 6.865589301196284,
+      "modeled_SWE_mm": 61.58869242119293,
+      "modeled_melt_mm": 0.029274333587634586,
+      "precipitation_median_mm": 4.998636910238616,
+      "temperature_median_C": -6.193299799097504
+    },
+    {
+      "date": "2026-12-19",
+      "lead_days": 6,
+      "median": 6.526118897294397,
+      "q05": 6.070275828530684,
+      "q95": 7.6866344947372625,
+      "physics_median": 6.773277976011629,
+      "modeled_SWE_mm": 64.98358624606601,
+      "modeled_melt_mm": 0.0,
+      "precipitation_median_mm": 1.5260771428200386,
+      "temperature_median_C": -8.074033271390627
+    },
+    {
+      "date": "2026-12-20",
+      "lead_days": 7,
+      "median": 6.478368579813944,
+      "q05": 6.01208243638985,
+      "q95": 7.358622524400284,
+      "physics_median": 6.689356596646353,
+      "modeled_SWE_mm": 65.11353213900826,
+      "modeled_melt_mm": 9.461690274915685e-06,
+      "precipitation_median_mm": 0.0026593419498454913,
+      "temperature_median_C": -7.361613125720476
+    }
+  ]
+}
