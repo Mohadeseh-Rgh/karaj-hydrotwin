@@ -1,0 +1,29 @@
+services:
+  api:
+    build: .
+    environment:
+      KAHT_USER: ${KAHT_USER:?set KAHT_USER}
+      KAHT_PASSWORD: ${KAHT_PASSWORD:?set KAHT_PASSWORD}
+      KAHT_ALLOWED_HOSTS: ${KAHT_DOMAIN:?set KAHT_DOMAIN},localhost,127.0.0.1
+    expose: ["8000"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+  proxy:
+    image: caddy:2-alpine
+    environment:
+      KAHT_DOMAIN: ${KAHT_DOMAIN:?set KAHT_DOMAIN}
+    ports: ["80:80","443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  caddy_data:
+  caddy_config:
