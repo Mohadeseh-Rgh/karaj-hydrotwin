@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Karaj HydroTwin | DT69 Research Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="../static/plotly.min.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+<header class="hero"><div>
+  <span class="brand">KAHT</span>
+  <h1>Karaj HydroTwin</h1>
+  <p>Amir Kabir watershed · Hydrological research and decision support</p>
+  <span class="tag">Research snapshot · No live flood warning</span>
+</div></header>
+<div class="shell">
+<nav aria-label="Dashboard navigation">
+  <button data-page="overview">Overview</button>
+  <button data-page="historical">Historical</button>
+  <button data-page="gis">GIS &amp; Terrain</button>
+  <button data-page="forecast">Forecast</button>
+  <button data-page="performance">Model Performance</button>
+  <button data-page="outage">Outage Explorer</button>
+  <button data-page="import">Data &amp; Provenance</button>
+  <a href="../dt68/">Previous DT68 release</a>
+</nav>
+<main>
+<p id="appStatus" role="status">Loading the verified public snapshot…</p>
+<section id="overview" class="page" hidden>
+  <h2>Executive overview</h2>
+  <dl class="kpis"><div><dt>Last observed streamflow date</dt><dd>22 Sep 2025</dd></div><div><dt>Scenario issue date</dt><dd>13 Dec 2026</dd></div><div><dt>Frozen outage cases</dt><dd>13 cases · H1–H7</dd></div></dl>
+  <div id="forecastHome"></div>
+</section>
+<section id="forecast" class="page" hidden><h2>Forecast &amp; uncertainty</h2><div id="forecastDetail"></div></section>
+<article id="forecastCard" class="card" hidden>
+  <div class="row"><div><h3>Karaj River | Sira hydrometric station</h3><p id="forecastSubtitle">Dated seven-day streamflow scenario</p></div>
+  <label>Scenario<select id="forecastMode"><option value="fit_adjusted">DT62 · fit-adjusted</option><option value="raw">DT62 · raw</option><option value="analog">DT63 · climate analog</option><option id="replayOption" value="replay" disabled>R11 · historical replay (private import)</option></select></label></div>
+  <div class="controls" id="replayControls" hidden><label>Issue date<select id="replayDate"></select></label></div>
+  <div class="chart light" id="forecastPlot" aria-label="Sira seven-day forecast chart"></div>
+  <p class="note" id="forecastNote"></p>
+  <div class="controls"><button id="forecastPng">Export PNG</button><button id="forecastSvg">Export SVG</button></div>
+  <div id="forecastExtras" hidden>
+    <h4>Diagnostic residual interval</h4><p class="note">The diagnostic distribution uses its own center. The GFS ensemble spread is shown above.</p><div id="diagnosticPlot" class="chart small"></div>
+    <h4>Simulated snow and soil storage</h4><div id="storagePlot" class="chart small"></div>
+    <h4>GFS weather spread</h4><label>Weather variable<select id="weatherVariable"><option value="precipitation">Precipitation (mm)</option><option value="temperature">Temperature (°C)</option></select></label><div id="weatherPlot" class="chart small"></div>
+  </div>
+</article>
+<section id="historical" class="page" hidden>
+  <h2>Historical observations &amp; climate</h2>
+  <article class="card">
+    <div class="controls">
+      <label>Station<select id="station"><option>Sira</option><option>Morud</option><option>Nashtarud</option></select></label>
+      <label>Resolution<select id="resolution"><option value="monthly">Monthly</option><option value="yearly">Water year</option><option id="dailyOption" value="daily" disabled>Daily (private import)</option></select></label>
+      <label>Variable<select id="historyVariable"></select></label>
+      <label>From<input id="historyFrom" type="date" value="1989-01-01"></label>
+      <label>Through<input id="historyTo" type="date" value="2025-09-22"></label>
+    </div>
+    <div id="historyPlot" class="chart"></div>
+    <p class="note" id="historyStatus" role="status"></p>
+    <div class="controls"><button id="historyCsv">Download filtered CSV</button><button id="historyPng">Export PNG</button></div>
+  </article>
+</section>
+<section id="gis" class="page" hidden>
+  <h2>Amir Kabir watershed</h2>
+  <article class="card">
+    <div class="controls"><button id="flatMap">Relief image</button><button id="terrainMode" disabled>3D terrain (private import)</button></div>
+    <p class="note">Approved project shaded relief. Import the DT69 bundle to rotate the Copernicus terrain. 3D elevation uses 2.5× vertical exaggeration. Station, basin and stream overlays require independent coordinate QC.</p>
+    <img id="relief" class="relief" src="../static/assets/KAHT_AmirKabir_Watershed_Relief.png" alt="Project shaded-relief map of the Amir Kabir watershed" width="2880" height="1620">
+    <div id="terrainPlot" class="chart terrain" hidden></div>
+  </article>
+</section>
+<section id="performance" class="page" hidden>
+  <h2>Model performance</h2>
+  <article class="card">
+    <div class="controls"><label>Model<select id="perfModel"></select></label><label>Case<select id="perfCase"></select></label><label>Lead<select id="perfLead"></select></label>
+      <label>Diagnostic<select id="perfView"><option value="density">Observed/predicted density</option><option value="histogram">Residual histogram</option><option value="reliability">Reliability</option><option value="quantiles">Q–Q comparison</option><option value="acf">Residual autocorrelation</option><option value="month">Monthly skill</option><option value="regime">Flow-regime skill</option><option value="season">Seasonal skill</option><option value="year">Water-year skill</option><option value="pairs" id="pairsOption" disabled>Daily pairs (private import)</option><option value="residuals" id="residualsOption" disabled>Daily residuals (private import)</option></select></label>
+    </div>
+    <dl id="skillMetrics" class="kpis"></dl>
+    <div id="skillPlot" class="chart"></div><p id="skillStatus" class="note" role="status"></p>
+    <p class="note">Reused historical test. Error = predicted minus observed. PBIAS = 100 × sum(error) / sum(observed). R11 terminal masking, DT61 realized-weather simulation and DT62 dated scenarios use different protocols.</p>
+    <details><summary>Model and weather comparisons</summary><div id="modelComparison"></div></details>
+  </article>
+</section>
+<section id="outage" class="page" hidden>
+  <h2>Outage explorer</h2>
+  <article class="card">
+    <div class="controls"><label>Stored case<select id="outageCase"></select></label><label>Measure<select id="outageMeasure"><option>NSE</option><option>MAE</option><option>CRPS</option><option value="coverage">Coverage</option><option>misses</option></select></label></div>
+    <div id="outagePlot" class="chart"></div><div id="outageHeat" class="chart terrain"></div>
+    <p class="note">DT60 terminal masking on 1,820 matched issues. The 447-day all-gauge H7 case missed 5 of 5 recorded high-flow days at the 38.68 m³/s research threshold.</p>
+  </article>
+</section>
+<section id="import" class="page" hidden>
+  <h2>Data &amp; provenance</h2>
+  <article class="card">
+    <h3>Open private research data on this device</h3>
+    <p class="note">Open the DT69 ZIP, a station-daily CSV, or WGS84 GeoJSON. Validation runs in a browser worker and data stays in this tab. Reload or clear to remove it.</p>
+    <div class="controls"><label>Local research file<input id="file" type="file" accept=".zip,.csv,.geojson"></label><button id="resetData" disabled>Clear private data</button></div>
+    <p id="importReport" role="status">No local file selected.</p>
+    <dl id="provenance" class="facts"></dl>
+  </article>
+</section>
+</main>
+</div>
+<footer>Karaj HydroTwin · DT69 · Research-only</footer>
+</body></html>
