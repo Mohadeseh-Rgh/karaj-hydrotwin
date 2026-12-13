@@ -1,0 +1,849 @@
+{
+  "schema_version": "1.0",
+  "release": "DT70",
+  "generated_utc": "2026-12-13T14:48:55.776732+00:00",
+  "mode": "dated_research_snapshot",
+  "automatic_refresh": false,
+  "last_observed_discharge": "2025-09-22",
+  "forecast_issue_date": "2026-12-13",
+  "forecast_validated": false,
+  "satellite_assimilated_into_discharge": false,
+  "public_alerts": false,
+  "units": {
+    "discharge": "m3/s",
+    "precipitation": "mm/day",
+    "snow_fraction": "fraction 0-1",
+    "temperature": "degC"
+  },
+  "satellite_snow": [
+    {
+      "unit": "Sira",
+      "date": "2026-12-12",
+      "valid_fraction": 0.8256726319,
+      "snow_fraction_valid": 0.9116493795,
+      "snow_fraction_min": 0.7527239425,
+      "snow_fraction_max": 0.9270513106,
+      "qa_pass": true
+    },
+    {
+      "unit": "Morud",
+      "date": "2026-12-12",
+      "valid_fraction": 0.7515598412,
+      "snow_fraction_valid": 0.858490566,
+      "snow_fraction_min": 0.6452070335,
+      "snow_fraction_max": 0.8936471923,
+      "qa_pass": true
+    },
+    {
+      "unit": "Nashtarud",
+      "date": "2026-12-12",
+      "valid_fraction": 0.9496082348,
+      "snow_fraction_valid": 0.9356091247,
+      "snow_fraction_min": 0.8884621294,
+      "snow_fraction_max": 0.9388538946,
+      "qa_pass": true
+    }
+  ],
+  "snow_source": {
+    "source": "Sentinel-2 L2A SCL via Earth Search STAC",
+    "date": "2026-12-12",
+    "items": [
+      "S2C_39SVV_20261212_0_L2A",
+      "S2C_39SWV_20261212_0_L2A",
+      "S2C_39SVA_20261212_0_L2A",
+      "S2C_39SWA_20261212_0_L2A"
+    ],
+    "grid_resolution_m": 60,
+    "valid_classes": [
+      4,
+      5,
+      6,
+      11
+    ],
+    "snow_class": 11,
+    "minimum_valid_fraction": 0.7,
+    "retrieved_at_utc": "2026-12-13T14:45:21.479694+00:00",
+    "snow_depth_or_SWE": false,
+    "wet_snow": false,
+    "independent_validation": false
+  },
+  "weather_ensemble": [
+    {
+      "date": "2026-12-13",
+      "precipitation_sum_q05": 0.0,
+      "precipitation_sum_median": 0.0,
+      "precipitation_sum_q95": 0.2146136033,
+      "temperature_2m_mean_q05": -2.5653994065,
+      "temperature_2m_mean_median": -2.271974415,
+      "temperature_2m_mean_q95": -1.9514932045
+    },
+    {
+      "date": "2026-12-14",
+      "precipitation_sum_q05": 0.0053208801,
+      "precipitation_sum_median": 0.2988280028,
+      "precipitation_sum_q95": 2.3129796691,
+      "temperature_2m_mean_q05": -1.8170955727,
+      "temperature_2m_mean_median": -1.4332717923,
+      "temperature_2m_mean_q95": -1.0009874057
+    },
+    {
+      "date": "2026-12-15",
+      "precipitation_sum_q05": 0.3210643825,
+      "precipitation_sum_median": 1.11610866,
+      "precipitation_sum_q95": 3.5164445007,
+      "temperature_2m_mean_q05": -3.0615936564,
+      "temperature_2m_mean_median": -2.5596343228,
+      "temperature_2m_mean_q95": -1.9628041208
+    },
+    {
+      "date": "2026-12-16",
+      "precipitation_sum_q05": 0.0,
+      "precipitation_sum_median": 0.0,
+      "precipitation_sum_q95": 0.1205226782,
+      "temperature_2m_mean_q05": -3.4123304754,
+      "temperature_2m_mean_median": -3.010874379,
+      "temperature_2m_mean_q95": -2.3317055452
+    },
+    {
+      "date": "2026-12-17",
+      "precipitation_sum_q05": 5.9953758177,
+      "precipitation_sum_median": 15.5747812289,
+      "precipitation_sum_q95": 27.3427490503,
+      "temperature_2m_mean_q05": -3.0004760483,
+      "temperature_2m_mean_median": -2.2908889157,
+      "temperature_2m_mean_q95": -1.0711910084
+    },
+    {
+      "date": "2026-12-18",
+      "precipitation_sum_q05": 0.7732186872,
+      "precipitation_sum_median": 4.2706718322,
+      "precipitation_sum_q95": 11.1731391405,
+      "temperature_2m_mean_q05": -7.1667222546,
+      "temperature_2m_mean_median": -5.5751520988,
+      "temperature_2m_mean_q95": -4.0609877522
+    },
+    {
+      "date": "2026-12-19",
+      "precipitation_sum_q05": 0.0915071258,
+      "precipitation_sum_median": 1.4419484562,
+      "precipitation_sum_q95": 14.2169253295,
+      "temperature_2m_mean_q05": -9.5120430101,
+      "temperature_2m_mean_median": -7.0347386982,
+      "temperature_2m_mean_q95": -5.0603329394
+    },
+    {
+      "date": "2026-12-20",
+      "precipitation_sum_q05": 0.0,
+      "precipitation_sum_median": 0.0524595701,
+      "precipitation_sum_q95": 2.9840029799,
+      "temperature_2m_mean_q05": -9.4270241044,
+      "temperature_2m_mean_median": -7.3187694693,
+      "temperature_2m_mean_q95": -4.1744030015
+    }
+  ],
+  "forecast": [
+    {
+      "mode": "raw",
+      "date": "2026-12-14",
+      "lead": 1,
+      "physical_median": 6.6549361212,
+      "ensemble_q05": 6.5366941129,
+      "ensemble_q95": 6.7555406464,
+      "diagnostic_median": 4.5143671663,
+      "diagnostic_q05": 2.9580467846,
+      "diagnostic_q95": 7.105438274,
+      "ensemble_exceedance_fraction": 0.0,
+      "diagnostic_exceedance_fraction": 0.0,
+      "snow_median_mm": 27.0160212266,
+      "soil_median_mm": 226.7969879925,
+      "forecast_validated": false
+    },
+    {
+      "mode": "raw",
+      "date": "2026-12-15",
+      "lead": 2,
+      "physical_median": 6.7294749626,
+      "ensemble_q05": 6.5244814661,
+      "ensemble_q95": 6.8832819456,
+      "diagnostic_median": 4.5637877984,
+      "diagnostic_q05": 2.991597659,
+      "diagnostic_q95": 7.1828583562,
+      "ensemble_exceedance_fraction": 0.0,
+      "diagnostic_exceedance_fraction": 0.0,
+      "snow_median_mm": 26.6988262207,
+      "soil_median_mm": 228.0816198258,
+      "forecast_validated": false
+    },
+    {
+      "mode": "raw",
+      "date": "2026-12-16",
+      "lead": 3,
+      "physical_median": 6.6672942539,
+      "ensemble_q05": 6.5064497358,
+      "ensemble_q95": 6.8664725468,
+      "diagnostic_median": 4.5195458992,
+      "diagnostic_q05": 2.9625688004,
+      "diagnostic_q95": 7.1169865481,
+      "ensemble_exceedance_fraction": 0.0,
+      "diagnostic_exceedance_fraction": 0.0,
+      "snow_median_mm": 26.1409587366,
+      "soil_median_mm": 227.6326249145,
+      "forecast_validated": false
+    },
+    {
+      "mode": "raw",
+      "date": "2026-12-17",
+      "lead": 4,
+      "physical_median": 7.5131544232,
+      "ensemble_q05": 6.9504053816,
+      "ensemble_q95": 8.2851991989,
+      "diagnostic_median": 5.1257914482,
+      "diagnostic_q05": 3.387174465,
+      "diagnostic_q95": 8.0378626352,
+      "ensemble_exceedance_fraction": 0.0,
+      "diagnostic_exceedance_fraction": 0.0,
+      "snow_median_mm": 31.732352227,
+      "soil_median_mm": 239.5922908396,
+      "forecast_validated": false
+    },
+    {
+      "mode": "raw",
+      "date": "2026-12-18",
+      "lead": 5,
+      "physical_median": 7.4779555651,
+      "ensemble_q05": 6.9332110917,
+      "ensemble_q95": 8.2602139578,
+      "diagnostic_median": 5.0919279683,
+      "diagnostic_q05": 3.370370948,
+      "diagnostic_q95": 7.996955411,
+      "ensemble_exceedance_fraction": 0.0,
+      "diagnostic_exceedance_fraction": 0.0,
+      "snow_median_mm": 35.6327073189,
+      "soil_median_mm": 239.6966451815,
+      "forecast_validated": false
+    },
+    {
+      "mode": "raw",
+      "date": "2026-12-19",
+      "lead": 6,
+      "physical_median": 7.409737761,
+      "ensemble_q05": 6.9195169404,
+      "ensemble_q95": 8.1537577908,
+      "diagnostic_median": 5.0376259966,
+      "diagnostic_q05": 3.3347416005,
+      "diagnostic_q95": 7.9331323344,
+      "ensemble_exceedance_fraction": 0.0,
+      "diagnostic_exceedance_fraction": 0.0,
+      "snow_median_mm": 42.0121273812,
+      "soil_median_mm": 239.6677238844,
+      "forecast_validated": false
+    },
+    {
+      "mode": "raw",
+      "date": "2026-12-20",
+      "lead": 7,
+      "physical_median": 7.321707967,
+      "ensemble_q05": 6.8419787366,
+      "ensemble_q95": 8.047522602,
+      "diagnostic_median": 4.9792223096,
+      "diagnostic_q05": 3.2903521178,
+      "diagnostic_q95": 7.8379491035,
+      "ensemble_exceedance_fraction": 0.0,
+      "diagnostic_exceedance_fraction": 0.0,
+      "snow_median_mm": 43.124678208,
+      "soil_median_mm": 239.1850983838,
+      "forecast_validated": false
+    },
+    {
+      "mode": "fit_adjusted",
+      "date": "2026-12-14",
+      "lead": 1,
+      "physical_median": 8.5483979039,
+      "ensemble_q05": 8.4034881435,
+      "ensemble_q95": 8.6719335405,
+      "diagnostic_median": 5.8780222487,
+      "diagnostic_q05": 3.9366879863,
+      "diagnostic_q95": 9.1104507791,
+      "ensemble_exceedance_fraction": 0.0,
+      "diagnostic_exceedance_fraction": 0.0,
+      "snow_median_mm": 30.8159278865,
+      "soil_median_mm": 256.7863612696,
+      "forecast_validated": false
+    },
+    {
+      "mode": "fit_adjusted",
+      "date": "2026-12-15",
+      "lead": 2,
+      "physical_median": 8.6139439563,
+      "ensemble_q05": 8.3635688811,
+      "ensemble_q95": 8.8015966587,
+      "diagnostic_median": 5.9215499823,
+      "diagnostic_q05": 3.9651487147,
+      "diagnostic_q95": 9.1789211596,
+      "ensemble_exceedance_fraction": 0.0,
+      "diagnostic_exceedance_fraction": 0.0,
+      "snow_median_mm": 30.4987328806,
+      "soil_median_mm": 257.8412414245,
+      "forecast_validated": false
+    },
+    {
+      "mode": "fit_adjusted",
+      "date": "2026-12-16",
+      "lead": 3,
+      "physical_median": 8.5135001387,
+      "ensemble_q05": 8.3171331593,
+      "ensemble_q95": 8.7553955198,
+      "diagnostic_median": 5.8490686287,
+      "diagnostic_q05": 3.9166247353,
+      "diagnostic_q95": 9.0707238526,
+      "ensemble_exceedance_fraction": 0.0,
+      "diagnostic_exceedance_fraction": 0.0,
+      "snow_median_mm": 29.9408653966,
+      "soil_median_mm": 257.2949542547,
+      "forecast_validated": false
+    },
+    {
+      "mode": "fit_adjusted",
+      "date": "2026-12-17",
+      "lead": 4,
+      "physical_median": 9.5193433533,
+      "ensemble_q05": 8.83486382,
+      "ensemble_q95": 10.4601341248,
+      "diagnostic_median": 6.5702858483,
+      "diagnostic_q05": 4.4213531231,
+      "diagnostic_q95": 10.1695474329,
+      "ensemble_exceedance_fraction": 0.0,
+      "diagnostic_exceedance_fraction": 0.0,
+      "snow_median_mm": 35.5322588869,
+      "soil_median_mm": 268.4095583986,
+      "forecast_validated": false
+    },
+    {
+      "mode": "fit_adjusted",
+      "date": "2026-12-18",
+      "lead": 5,
+      "physical_median": 9.4520841448,
+      "ensemble_q05": 8.7889134503,
+      "ensemble_q95": 10.3961984664,
+      "diagnostic_median": 6.5075462215,
+      "diagnostic_q05": 4.3884217766,
+      "diagnostic_q95": 10.0923070552,
+      "ensemble_exceedance_fraction": 0.0,
+      "diagnostic_exceedance_fraction": 0.0,
+      "snow_median_mm": 39.4326139788,
+      "soil_median_mm": 268.3987058214,
+      "forecast_validated": false
+    },
+    {
+      "mode": "fit_adjusted",
+      "date": "2026-12-19",
+      "lead": 6,
+      "physical_median": 9.3445139834,
+      "ensemble_q05": 8.7478502612,
+      "ensemble_q95": 10.2391759609,
+      "diagnostic_median": 6.4270582281,
+      "diagnostic_q05": 4.3333302879,
+      "diagnostic_q95": 9.9844751072,
+      "ensemble_exceedance_fraction": 0.0,
+      "diagnostic_exceedance_fraction": 0.0,
+      "snow_median_mm": 45.8120340411,
+      "soil_median_mm": 268.278322519,
+      "forecast_validated": false
+    },
+    {
+      "mode": "fit_adjusted",
+      "date": "2026-12-20",
+      "lead": 7,
+      "physical_median": 9.2126014807,
+      "ensemble_q05": 8.6301507956,
+      "ensemble_q95": 10.0834724099,
+      "diagnostic_median": 6.3378533702,
+      "diagnostic_q05": 4.2653419542,
+      "diagnostic_q95": 9.8427624446,
+      "ensemble_exceedance_fraction": 0.0,
+      "diagnostic_exceedance_fraction": 0.0,
+      "snow_median_mm": 46.9245848679,
+      "soil_median_mm": 267.7394579262,
+      "forecast_validated": false
+    }
+  ],
+  "lagged_correlations": [
+    {
+      "unit": "Morud",
+      "feature": "api_0.95",
+      "lag_days": 0,
+      "pearson_fit": 0.3777081693,
+      "pearson_test": -0.038218844,
+      "spearman_test": 0.3783112651,
+      "n_test": 2537
+    },
+    {
+      "unit": "Morud",
+      "feature": "melt",
+      "lag_days": 1,
+      "pearson_fit": 0.3677283622,
+      "pearson_test": -0.2133815871,
+      "spearman_test": 0.0933297024,
+      "n_test": 2537
+    },
+    {
+      "unit": "Morud",
+      "feature": "melt_sum7",
+      "lag_days": 0,
+      "pearson_fit": 0.4132612526,
+      "pearson_test": -0.2214947715,
+      "spearman_test": 0.1277817718,
+      "n_test": 2537
+    },
+    {
+      "unit": "Morud",
+      "feature": "p",
+      "lag_days": 1,
+      "pearson_fit": 0.1803870467,
+      "pearson_test": -0.017768187,
+      "spearman_test": 0.1470754778,
+      "n_test": 2537
+    },
+    {
+      "unit": "Morud",
+      "feature": "p_sum30",
+      "lag_days": 0,
+      "pearson_fit": 0.3307306724,
+      "pearson_test": -0.0371476091,
+      "spearman_test": 0.3160962854,
+      "n_test": 2537
+    },
+    {
+      "unit": "Morud",
+      "feature": "p_sum7",
+      "lag_days": 0,
+      "pearson_fit": 0.2045119247,
+      "pearson_test": -0.0043692057,
+      "spearman_test": 0.2429351948,
+      "n_test": 2537
+    },
+    {
+      "unit": "Morud",
+      "feature": "ros_proxy",
+      "lag_days": 1,
+      "pearson_fit": 0.3157254917,
+      "pearson_test": -0.0442421759,
+      "spearman_test": 0.2617765212,
+      "n_test": 2537
+    },
+    {
+      "unit": "Morud",
+      "feature": "sm1",
+      "lag_days": 0,
+      "pearson_fit": 0.3877939628,
+      "pearson_test": -0.1189743641,
+      "spearman_test": 0.2148975006,
+      "n_test": 2537
+    },
+    {
+      "unit": "Morud",
+      "feature": "sm3",
+      "lag_days": 0,
+      "pearson_fit": 0.3328167167,
+      "pearson_test": -0.0541165045,
+      "spearman_test": 0.2696154421,
+      "n_test": 2537
+    },
+    {
+      "unit": "Morud",
+      "feature": "swe",
+      "lag_days": 31,
+      "pearson_fit": 0.4471004805,
+      "pearson_test": -0.2963584636,
+      "spearman_test": 0.2915470372,
+      "n_test": 2537
+    },
+    {
+      "unit": "Morud",
+      "feature": "swe_loss",
+      "lag_days": 1,
+      "pearson_fit": 0.3341251613,
+      "pearson_test": -0.202281655,
+      "spearman_test": 0.0771423996,
+      "n_test": 2537
+    },
+    {
+      "unit": "Morud",
+      "feature": "t",
+      "lag_days": 39,
+      "pearson_fit": -0.1224240303,
+      "pearson_test": 0.0246053598,
+      "spearman_test": -0.0560127225,
+      "n_test": 2537
+    },
+    {
+      "unit": "Nashtarud",
+      "feature": "api_0.95",
+      "lag_days": 0,
+      "pearson_fit": 0.3736746481,
+      "pearson_test": 0.4575978988,
+      "spearman_test": 0.4904718051,
+      "n_test": 2557
+    },
+    {
+      "unit": "Nashtarud",
+      "feature": "melt",
+      "lag_days": 0,
+      "pearson_fit": 0.4277046789,
+      "pearson_test": 0.2902120481,
+      "spearman_test": 0.2408895467,
+      "n_test": 2557
+    },
+    {
+      "unit": "Nashtarud",
+      "feature": "melt_sum7",
+      "lag_days": 0,
+      "pearson_fit": 0.4399508191,
+      "pearson_test": 0.388247361,
+      "spearman_test": 0.2659321813,
+      "n_test": 2557
+    },
+    {
+      "unit": "Nashtarud",
+      "feature": "p",
+      "lag_days": 1,
+      "pearson_fit": 0.2191965074,
+      "pearson_test": 0.2551169478,
+      "spearman_test": 0.2267268563,
+      "n_test": 2557
+    },
+    {
+      "unit": "Nashtarud",
+      "feature": "p_sum30",
+      "lag_days": 0,
+      "pearson_fit": 0.3236570214,
+      "pearson_test": 0.3981790176,
+      "spearman_test": 0.4015015841,
+      "n_test": 2557
+    },
+    {
+      "unit": "Nashtarud",
+      "feature": "p_sum7",
+      "lag_days": 0,
+      "pearson_fit": 0.2399693746,
+      "pearson_test": 0.3041713932,
+      "spearman_test": 0.3205692683,
+      "n_test": 2557
+    },
+    {
+      "unit": "Nashtarud",
+      "feature": "ros_proxy",
+      "lag_days": 1,
+      "pearson_fit": 0.3838535153,
+      "pearson_test": 0.3718193483,
+      "spearman_test": 0.3473613406,
+      "n_test": 2557
+    },
+    {
+      "unit": "Nashtarud",
+      "feature": "sm1",
+      "lag_days": 0,
+      "pearson_fit": 0.3601365154,
+      "pearson_test": 0.3423212245,
+      "spearman_test": 0.3044392546,
+      "n_test": 2557
+    },
+    {
+      "unit": "Nashtarud",
+      "feature": "sm3",
+      "lag_days": 0,
+      "pearson_fit": 0.2081283598,
+      "pearson_test": 0.3330169655,
+      "spearman_test": 0.3142127,
+      "n_test": 2557
+    },
+    {
+      "unit": "Nashtarud",
+      "feature": "swe",
+      "lag_days": 30,
+      "pearson_fit": 0.4380453664,
+      "pearson_test": 0.3754983762,
+      "spearman_test": 0.4133006967,
+      "n_test": 2557
+    },
+    {
+      "unit": "Nashtarud",
+      "feature": "swe_loss",
+      "lag_days": 1,
+      "pearson_fit": 0.3712189082,
+      "pearson_test": 0.2426896841,
+      "spearman_test": 0.2299043539,
+      "n_test": 2557
+    },
+    {
+      "unit": "Nashtarud",
+      "feature": "t",
+      "lag_days": 60,
+      "pearson_fit": -0.1343229943,
+      "pearson_test": -0.0594619908,
+      "spearman_test": -0.1167547735,
+      "n_test": 2557
+    },
+    {
+      "unit": "Sira",
+      "feature": "api_0.95",
+      "lag_days": 0,
+      "pearson_fit": 0.365705427,
+      "pearson_test": 0.3921228056,
+      "spearman_test": 0.457974589,
+      "n_test": 2557
+    },
+    {
+      "unit": "Sira",
+      "feature": "melt",
+      "lag_days": 1,
+      "pearson_fit": 0.3510438814,
+      "pearson_test": 0.3947656855,
+      "spearman_test": 0.2547300637,
+      "n_test": 2557
+    },
+    {
+      "unit": "Sira",
+      "feature": "melt_sum7",
+      "lag_days": 0,
+      "pearson_fit": 0.3609849108,
+      "pearson_test": 0.4527025241,
+      "spearman_test": 0.3029545393,
+      "n_test": 2557
+    },
+    {
+      "unit": "Sira",
+      "feature": "p",
+      "lag_days": 1,
+      "pearson_fit": 0.1878465545,
+      "pearson_test": 0.2597042125,
+      "spearman_test": 0.1405250588,
+      "n_test": 2557
+    },
+    {
+      "unit": "Sira",
+      "feature": "p_sum30",
+      "lag_days": 0,
+      "pearson_fit": 0.3108215254,
+      "pearson_test": 0.3125200983,
+      "spearman_test": 0.3617928988,
+      "n_test": 2557
+    },
+    {
+      "unit": "Sira",
+      "feature": "p_sum7",
+      "lag_days": 0,
+      "pearson_fit": 0.2077689248,
+      "pearson_test": 0.2762910109,
+      "spearman_test": 0.2799490598,
+      "n_test": 2557
+    },
+    {
+      "unit": "Sira",
+      "feature": "ros_proxy",
+      "lag_days": 1,
+      "pearson_fit": 0.3327818675,
+      "pearson_test": 0.4347551578,
+      "spearman_test": 0.2454802771,
+      "n_test": 2557
+    },
+    {
+      "unit": "Sira",
+      "feature": "sm1",
+      "lag_days": 0,
+      "pearson_fit": 0.3362892538,
+      "pearson_test": 0.344693078,
+      "spearman_test": 0.3294390571,
+      "n_test": 2557
+    },
+    {
+      "unit": "Sira",
+      "feature": "sm3",
+      "lag_days": 0,
+      "pearson_fit": 0.2940113402,
+      "pearson_test": 0.1892499996,
+      "spearman_test": 0.1175185895,
+      "n_test": 2557
+    },
+    {
+      "unit": "Sira",
+      "feature": "swe",
+      "lag_days": 31,
+      "pearson_fit": 0.4278377203,
+      "pearson_test": 0.5057208236,
+      "spearman_test": 0.3770376347,
+      "n_test": 2557
+    },
+    {
+      "unit": "Sira",
+      "feature": "swe_loss",
+      "lag_days": 1,
+      "pearson_fit": 0.3160370578,
+      "pearson_test": 0.3388418918,
+      "spearman_test": 0.1520498942,
+      "n_test": 2557
+    },
+    {
+      "unit": "Sira",
+      "feature": "t",
+      "lag_days": 60,
+      "pearson_fit": -0.1231477758,
+      "pearson_test": -0.1335293087,
+      "spearman_test": -0.194587122,
+      "n_test": 2557
+    }
+  ],
+  "precipitation_bias_diagnostics": [
+    {
+      "source": "era5",
+      "method": "raw",
+      "n": 356,
+      "MAE": 4.1297752809,
+      "RMSE": 6.8539007183,
+      "PBIAS": -23.1577945864,
+      "pearson": 0.6325310215
+    },
+    {
+      "source": "era5",
+      "method": "linear_scaling",
+      "n": 356,
+      "MAE": 4.3700163567,
+      "RMSE": 6.9403632348,
+      "PBIAS": -5.3872010918,
+      "pearson": 0.6325310215
+    },
+    {
+      "source": "era5",
+      "method": "monthly_scaling",
+      "n": 356,
+      "MAE": 4.4808340931,
+      "RMSE": 7.2839849186,
+      "PBIAS": -2.8789064513,
+      "pearson": 0.6082835938
+    },
+    {
+      "source": "era5",
+      "method": "power",
+      "n": 356,
+      "MAE": 4.477420586,
+      "RMSE": 8.4490446625,
+      "PBIAS": -49.4962741713,
+      "pearson": 0.4858109285
+    },
+    {
+      "source": "era5",
+      "method": "positive_quantile_mapping",
+      "n": 356,
+      "MAE": 4.4573105356,
+      "RMSE": 7.0860808703,
+      "PBIAS": -4.9352496193,
+      "pearson": 0.6382831641
+    },
+    {
+      "source": "chirps",
+      "method": "raw",
+      "n": 128,
+      "MAE": 7.391601569,
+      "RMSE": 13.3516060092,
+      "PBIAS": 6.8422380055,
+      "pearson": 0.2422139501
+    },
+    {
+      "source": "chirps",
+      "method": "linear_scaling",
+      "n": 128,
+      "MAE": 5.5496410057,
+      "RMSE": 9.6591617091,
+      "PBIAS": -49.0068315542,
+      "pearson": 0.2422139501
+    },
+    {
+      "source": "chirps",
+      "method": "monthly_scaling",
+      "n": 128,
+      "MAE": 5.6471599825,
+      "RMSE": 9.999665158,
+      "PBIAS": -45.0679078152,
+      "pearson": 0.2021649462
+    },
+    {
+      "source": "chirps",
+      "method": "power",
+      "n": 128,
+      "MAE": 4.9242327717,
+      "RMSE": 9.3061842847,
+      "PBIAS": -74.4021894973,
+      "pearson": 0.2746929599
+    },
+    {
+      "source": "chirps",
+      "method": "positive_quantile_mapping",
+      "n": 128,
+      "MAE": 5.8117479696,
+      "RMSE": 10.0590639856,
+      "PBIAS": -46.196274858,
+      "pearson": 0.255430274
+    },
+    {
+      "source": "imerg",
+      "method": "raw",
+      "n": 356,
+      "MAE": 4.5992696629,
+      "RMSE": 7.8092541257,
+      "PBIAS": -32.1602207316,
+      "pearson": 0.5552535418
+    },
+    {
+      "source": "imerg",
+      "method": "linear_scaling",
+      "n": 356,
+      "MAE": 5.3367967861,
+      "RMSE": 8.8530967778,
+      "PBIAS": -5.7993767786,
+      "pearson": 0.5552535418
+    },
+    {
+      "source": "imerg",
+      "method": "monthly_scaling",
+      "n": 356,
+      "MAE": 5.3865623638,
+      "RMSE": 9.0854337678,
+      "PBIAS": -2.8584299768,
+      "pearson": 0.5550448879
+    },
+    {
+      "source": "imerg",
+      "method": "power",
+      "n": 356,
+      "MAE": 4.6512959224,
+      "RMSE": 8.8068991377,
+      "PBIAS": -56.8164657076,
+      "pearson": 0.4096428087
+    },
+    {
+      "source": "imerg",
+      "method": "positive_quantile_mapping",
+      "n": 356,
+      "MAE": 5.1083118307,
+      "RMSE": 8.3181434059,
+      "PBIAS": -8.6963483382,
+      "pearson": 0.5503174512
+    }
+  ],
+  "source_status": {
+    "sentinel2": "retrieved 2026-12-12 acquisition; SCL snow classification, not wet snow or SWE",
+    "imerg": "historical station pairs available; latest request returned fill values only",
+    "chirps": "incomplete historical dates, current query returned 404",
+    "nwp": "GFS025 ensemble data retrieved on issue date; initialization and first publication unverified",
+    "forcing": "DT62 archived ERA5/ERA5-Land and GFS bridge; raw and adjusted paths are sensitivity scenarios",
+    "gauge": "one rain gauge, no explicit zeros; station coordinate invalid in water year 1402 excluded; no post-cutoff Q assimilation"
+  },
+  "limitations": [
+    "No independent forecast validation",
+    "Snow-cover fraction is not SWE or liquid water content",
+    "Station bias coefficients not applied to catchment",
+    "Correlation does not imply causation; monthly climatology from fit only",
+    "CHIRPS comparison uses a different subset",
+    "No automatic refresh yet"
+  ]
+}
