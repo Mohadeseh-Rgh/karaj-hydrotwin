@@ -832,7 +832,7 @@
   ],
   "source_status": {
     "sentinel2": "retrieved 2026-12-12 acquisition; SCL snow classification, not wet snow or SWE",
-    "imerg": "historical station pairs available; latest request returned fill values only",
+    "imerg": "NASA POWER IMERG: complete weighted basin series 1998-06-01 to 2026-09-14, later fill values; not near-real-time at retrieval",
     "chirps": "incomplete historical dates, current query returned 404",
     "nwp": "GFS025 ensemble data retrieved on issue date; initialization and first publication unverified",
     "forcing": "DT62 archived ERA5/ERA5-Land and GFS bridge; raw and adjusted paths are sensitivity scenarios",
@@ -844,6 +844,254 @@
     "Station bias coefficients not applied to catchment",
     "Correlation does not imply causation; monthly climatology from fit only",
     "CHIRPS comparison uses a different subset",
-    "No automatic refresh yet"
-  ]
+    "No automatic refresh yet",
+    "IMERG candidate uses satellite rainfall through 2026-09-14 and ERA5/GFS fallback; inferior historical test; not selected for operational use"
+  ],
+  "satellite_physics_forecast": [
+    {
+      "model": "era5",
+      "date": "2026-12-14",
+      "lead": 1,
+      "q05": 6.7290992063,
+      "median": 6.8462805814,
+      "q95": 6.9506491171,
+      "snow_median_mm": 29.0607717934,
+      "forecast_validated": false
+    },
+    {
+      "model": "era5",
+      "date": "2026-12-15",
+      "lead": 2,
+      "q05": 6.6936828817,
+      "median": 6.883572855,
+      "q95": 7.0662151959,
+      "snow_median_mm": 28.8960522971,
+      "forecast_validated": false
+    },
+    {
+      "model": "era5",
+      "date": "2026-12-16",
+      "lead": 3,
+      "q05": 6.6509344556,
+      "median": 6.8107814412,
+      "q95": 6.9785486876,
+      "snow_median_mm": 28.5354082955,
+      "forecast_validated": false
+    },
+    {
+      "model": "era5",
+      "date": "2026-12-17",
+      "lead": 4,
+      "q05": 7.1153581938,
+      "median": 7.7280600155,
+      "q95": 8.5755020951,
+      "snow_median_mm": 34.7400235778,
+      "forecast_validated": false
+    },
+    {
+      "model": "era5",
+      "date": "2026-12-18",
+      "lead": 5,
+      "q05": 7.062837007,
+      "median": 7.6848776037,
+      "q95": 8.5412533998,
+      "snow_median_mm": 38.475203093,
+      "forecast_validated": false
+    },
+    {
+      "model": "era5",
+      "date": "2026-12-19",
+      "lead": 6,
+      "q05": 7.039285887,
+      "median": 7.6092417132,
+      "q95": 8.4046986832,
+      "snow_median_mm": 44.9908807831,
+      "forecast_validated": false
+    },
+    {
+      "model": "era5",
+      "date": "2026-12-20",
+      "lead": 7,
+      "q05": 6.9440560314,
+      "median": 7.4984627691,
+      "q95": 8.2698614783,
+      "snow_median_mm": 46.299375766,
+      "forecast_validated": false
+    },
+    {
+      "model": "imerg",
+      "date": "2026-12-14",
+      "lead": 1,
+      "q05": 10.7295879817,
+      "median": 10.921442396,
+      "q95": 11.1485803199,
+      "snow_median_mm": 57.884773712,
+      "forecast_validated": false
+    },
+    {
+      "model": "imerg",
+      "date": "2026-12-15",
+      "lead": 2,
+      "q05": 10.5868555278,
+      "median": 10.9166964664,
+      "q95": 11.2723193002,
+      "snow_median_mm": 58.6247415981,
+      "forecast_validated": false
+    },
+    {
+      "model": "imerg",
+      "date": "2026-12-16",
+      "lead": 3,
+      "q05": 10.3980108078,
+      "median": 10.7531737882,
+      "q95": 11.0652056889,
+      "snow_median_mm": 58.6247415981,
+      "forecast_validated": false
+    },
+    {
+      "model": "imerg",
+      "date": "2026-12-17",
+      "lead": 4,
+      "q05": 11.2486410744,
+      "median": 12.4181804806,
+      "q95": 14.3021048987,
+      "snow_median_mm": 72.4769264688,
+      "forecast_validated": false
+    },
+    {
+      "model": "imerg",
+      "date": "2026-12-18",
+      "lead": 5,
+      "q05": 11.1293345762,
+      "median": 12.4049821272,
+      "q95": 14.1314534176,
+      "snow_median_mm": 78.2062439429,
+      "forecast_validated": false
+    },
+    {
+      "model": "imerg",
+      "date": "2026-12-19",
+      "lead": 6,
+      "q05": 11.0154357854,
+      "median": 12.192680665,
+      "q95": 13.8556151851,
+      "snow_median_mm": 87.9993089452,
+      "forecast_validated": false
+    },
+    {
+      "model": "imerg",
+      "date": "2026-12-20",
+      "lead": 7,
+      "q05": 10.8226101768,
+      "median": 11.9707667193,
+      "q95": 13.5824046451,
+      "snow_median_mm": 89.3308234418,
+      "forecast_validated": false
+    }
+  ],
+  "satellite_physics_historical_metrics": [
+    {
+      "source": "era5",
+      "split": "fit",
+      "n": 5409,
+      "NSE": 0.6869403058,
+      "MAE": 3.5591498702,
+      "RMSE": 7.0076950899,
+      "bias": -0.4697194812
+    },
+    {
+      "source": "era5",
+      "split": "calibration",
+      "n": 639,
+      "NSE": 0.7215631229,
+      "MAE": 3.6235294526,
+      "RMSE": 7.2921702149,
+      "bias": -0.1062565954
+    },
+    {
+      "source": "era5",
+      "split": "selection",
+      "n": 640,
+      "NSE": 0.830674067,
+      "MAE": 2.7648694086,
+      "RMSE": 4.1728638498,
+      "bias": 1.3446231076
+    },
+    {
+      "source": "era5",
+      "split": "historical_test",
+      "n": 2557,
+      "NSE": 0.7574310625,
+      "MAE": 2.4547242687,
+      "RMSE": 4.6937571714,
+      "bias": 0.6319820473
+    },
+    {
+      "source": "era5",
+      "split": "historical_high",
+      "n": 54,
+      "NSE": -1.218237907,
+      "MAE": 11.2170250291,
+      "RMSE": 18.7786306617,
+      "bias": -2.358714541
+    },
+    {
+      "source": "imerg",
+      "split": "fit",
+      "n": 5409,
+      "NSE": 0.7024570382,
+      "MAE": 3.5337968837,
+      "RMSE": 6.8318206968,
+      "bias": -0.3665989852
+    },
+    {
+      "source": "imerg",
+      "split": "calibration",
+      "n": 639,
+      "NSE": 0.6533626145,
+      "MAE": 5.3304544464,
+      "RMSE": 8.1363780698,
+      "bias": 4.317035261
+    },
+    {
+      "source": "imerg",
+      "split": "selection",
+      "n": 640,
+      "NSE": 0.9077340398,
+      "MAE": 1.7142749992,
+      "RMSE": 3.0803015135,
+      "bias": -0.2541499485
+    },
+    {
+      "source": "imerg",
+      "split": "historical_test",
+      "n": 2557,
+      "NSE": 0.4832307677,
+      "MAE": 3.5282256922,
+      "RMSE": 6.8509586949,
+      "bias": 2.4888791543
+    },
+    {
+      "source": "imerg",
+      "split": "historical_high",
+      "n": 54,
+      "NSE": -3.1798568827,
+      "MAE": 21.0152166867,
+      "RMSE": 25.7774863154,
+      "bias": 10.9776802757
+    }
+  ],
+  "imerg_basin_status": {
+    "grid_cells": 17,
+    "full_area_valid_days": 10333,
+    "latest_valid": "2026-09-14",
+    "post_discharge_cutoff_days": 357,
+    "fallback_era5_days": 83,
+    "fallback_gfs_days": 6,
+    "future_forcing": "GFS025 ensemble, 31 members",
+    "station_bias_applied_to_basin": false,
+    "sentinel_snow_assimilated": false,
+    "role": "IMERG candidate; inferior historical test NSE, not promoted"
+  },
+  "satellite_precipitation_used_in_candidate": true
 }
