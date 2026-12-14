@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "release": "DT76",
-  "generated_utc": "2026-12-13T19:10:32.457033+00:00",
-  "issue_date": "2026-12-13",
+  "generated_utc": "2026-12-14T02:07:11.328508+00:00",
+  "issue_date": "2026-12-14",
   "last_observed_discharge": "2025-09-22",
   "state_anchor_date": "2026-12-06",
   "forecast_model": "DT74+DT75 XGBoost",
@@ -25,7 +25,8 @@
     "mode": "retrospective simulation with realized meteorology, reused test"
   },
   "forcing_bridge_days": {
-    "historical_GFS_proxy": 6
+    "historical_GFS_proxy": 6,
+    "ERA5+ERA5-Land": 1
   },
   "weather_grid_status": "DT62 inferred grid retained for source compatibility; not independently confirmed",
   "satellite_observations": {
@@ -35,7 +36,7 @@
         {
           "unit": "Sira",
           "date": "2026-12-12",
-          "age_days": 1,
+          "age_days": 2,
           "valid_fraction": 0.8256726318655478,
           "snow_fraction_valid": 0.9116493794592002,
           "snow_fraction_min": 0.7527239424766714,
@@ -51,7 +52,7 @@
         {
           "unit": "Morud",
           "date": "2026-12-12",
-          "age_days": 1,
+          "age_days": 2,
           "valid_fraction": 0.7515598411798071,
           "snow_fraction_valid": 0.8584905660377359,
           "snow_fraction_min": 0.6452070334656835,
@@ -67,7 +68,7 @@
         {
           "unit": "Nashtarud",
           "date": "2026-12-12",
-          "age_days": 1,
+          "age_days": 2,
           "valid_fraction": 0.949608234751882,
           "snow_fraction_valid": 0.9356091247370976,
           "snow_fraction_min": 0.8884621293593485,
@@ -87,7 +88,7 @@
       "data": {
         "source": "NASA POWER IMERG",
         "latest_valid": "2026-09-14",
-        "age_days": 90,
+        "age_days": 91,
         "grid_cells": 17,
         "recent_valid": [
           {
@@ -126,88 +127,88 @@
   "satellite_assimilated_into_DT75": false,
   "forecast": [
     {
-      "date": "2026-12-14",
-      "lead_days": 1,
-      "median": 5.945378206244043,
-      "q05": 5.855236550004246,
-      "q95": 6.087799858183708,
-      "physics_median": 6.215930215588144,
-      "modeled_SWE_mm": 42.69414469761462,
-      "modeled_melt_mm": 2.7812740983511732,
-      "precipitation_median_mm": 0.48810330708226213,
-      "temperature_median_C": -1.6714049558706123
-    },
-    {
       "date": "2026-12-15",
-      "lead_days": 2,
-      "median": 5.860763705096891,
-      "q05": 5.780057902825303,
-      "q95": 6.033692332845339,
-      "physics_median": 6.159439689241101,
-      "modeled_SWE_mm": 42.85382542998751,
-      "modeled_melt_mm": 0.020027340015767628,
-      "precipitation_median_mm": 0.5274591163435705,
-      "temperature_median_C": -2.865842205828804
+      "lead_days": 1,
+      "median": 5.783300459837072,
+      "q05": 5.717860514721005,
+      "q95": 5.921198748387615,
+      "physics_median": 6.072694274264072,
+      "modeled_SWE_mm": 43.80156220062633,
+      "modeled_melt_mm": 0.017867103852664854,
+      "precipitation_median_mm": 0.5493077034541374,
+      "temperature_median_C": -2.837650891058879
     },
     {
       "date": "2026-12-16",
-      "lead_days": 3,
-      "median": 5.802295212048979,
-      "q05": 5.69955359834299,
-      "q95": 5.963045535551288,
-      "physics_median": 6.0866161327547745,
-      "modeled_SWE_mm": 42.85382542998751,
+      "lead_days": 2,
+      "median": 5.701070313868144,
+      "q05": 5.62916870565259,
+      "q95": 5.796605433804395,
+      "physics_median": 6.006638621506312,
+      "modeled_SWE_mm": 43.871622750372154,
       "modeled_melt_mm": 0.0,
       "precipitation_median_mm": 0.0,
-      "temperature_median_C": -2.9924056781703774
+      "temperature_median_C": -2.942046036311044
     },
     {
       "date": "2026-12-17",
-      "lead_days": 4,
-      "median": 6.606334385235207,
-      "q05": 6.156323063858432,
-      "q95": 8.077049874332442,
-      "physics_median": 6.826802220899956,
-      "modeled_SWE_mm": 53.20712264377845,
-      "modeled_melt_mm": 1.2964468941456389,
-      "precipitation_median_mm": 16.688877581042927,
-      "temperature_median_C": -2.2831549559740725
+      "lead_days": 3,
+      "median": 6.537519681179947,
+      "q05": 6.18810859229252,
+      "q95": 7.226811679825401,
+      "physics_median": 6.721291131471481,
+      "modeled_SWE_mm": 54.99671408452378,
+      "modeled_melt_mm": 0.7418908774814519,
+      "precipitation_median_mm": 16.51888269243227,
+      "temperature_median_C": -2.689401570913004
     },
     {
       "date": "2026-12-18",
-      "lead_days": 5,
-      "median": 6.767256296105216,
-      "q05": 6.199633626690375,
-      "q95": 8.392288460526778,
-      "physics_median": 6.865589301196284,
-      "modeled_SWE_mm": 61.58869242119293,
-      "modeled_melt_mm": 0.029274333587634586,
-      "precipitation_median_mm": 4.998636910238616,
-      "temperature_median_C": -6.193299799097504
+      "lead_days": 4,
+      "median": 6.589437726910537,
+      "q05": 6.159915253023248,
+      "q95": 7.408519729435133,
+      "physics_median": 6.717110082483264,
+      "modeled_SWE_mm": 62.8977050613392,
+      "modeled_melt_mm": 0.02532239986047219,
+      "precipitation_median_mm": 6.4041637120224,
+      "temperature_median_C": -6.38547285845396
     },
     {
       "date": "2026-12-19",
-      "lead_days": 6,
-      "median": 6.526118897294397,
-      "q05": 6.070275828530684,
-      "q95": 7.6866344947372625,
-      "physics_median": 6.773277976011629,
-      "modeled_SWE_mm": 64.98358624606601,
+      "lead_days": 5,
+      "median": 6.467402629915583,
+      "q05": 6.020677513582681,
+      "q95": 6.883231615623472,
+      "physics_median": 6.72038227959144,
+      "modeled_SWE_mm": 65.894558077758,
       "modeled_melt_mm": 0.0,
-      "precipitation_median_mm": 1.5260771428200386,
-      "temperature_median_C": -8.074033271390627
+      "precipitation_median_mm": 1.6781436140632118,
+      "temperature_median_C": -8.396017245317218
     },
     {
       "date": "2026-12-20",
+      "lead_days": 6,
+      "median": 6.398367229794966,
+      "q05": 5.959815065049835,
+      "q95": 6.727704224600604,
+      "physics_median": 6.6335630453581675,
+      "modeled_SWE_mm": 66.77134109055737,
+      "modeled_melt_mm": 0.0,
+      "precipitation_median_mm": 0.09616426847708155,
+      "temperature_median_C": -7.956887652943339
+    },
+    {
+      "date": "2026-12-21",
       "lead_days": 7,
-      "median": 6.478368579813944,
-      "q05": 6.01208243638985,
-      "q95": 7.358622524400284,
-      "physics_median": 6.689356596646353,
-      "modeled_SWE_mm": 65.11353213900826,
-      "modeled_melt_mm": 9.461690274915685e-06,
-      "precipitation_median_mm": 0.0026593419498454913,
-      "temperature_median_C": -7.361613125720476
+      "median": 6.29428163220881,
+      "q05": 5.978538399156148,
+      "q95": 6.670458774842238,
+      "physics_median": 6.547107304767149,
+      "modeled_SWE_mm": 66.76429291598282,
+      "modeled_melt_mm": 0.061866532865220016,
+      "precipitation_median_mm": 0.0,
+      "temperature_median_C": -5.762158820119293
     }
   ]
 }
