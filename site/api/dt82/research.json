@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "release": "DT82",
+  "purpose": "Research decision-support demonstrator; not an operational warning system",
+  "forecast_source": "../dt76/latest.json",
+  "forecast_model": "DT74+DT75 XGBoost; uncorrected live GFS025 ensemble",
+  "forecast_validated": false,
+  "public_alerts": false,
+  "last_observed_discharge": "2025-09-22",
+  "historical_simulation": {
+    "NSE": 0.8187374897850115,
+    "period": [
+      "2018-09-23",
+      "2025-09-22"
+    ],
+    "realized_weather": true
+  },
+  "fixed_lead_hindcast": {
+    "model": "DT78",
+    "source": "GFS seamless Previous Runs archive, corrected using 2024 data",
+    "issues": 244,
+    "pairs": 1708,
+    "issue_start": "2025-01-15",
+    "issue_end": "2025-09-15",
+    "target_end": "2025-09-22",
+    "exact_NWP_initialization_verified": false,
+    "independent_project_test": false,
+    "metrics": [
+      {
+        "lead_days": 1,
+        "n": 244,
+        "NSE": 0.7548832785529843,
+        "MAE": 1.8995311123123553,
+        "RMSE": 3.228766417576556,
+        "CRPS": 1.0469158647463903,
+        "PICP90": 0.8401639344262295,
+        "MPIW90": 5.623244691945293,
+        "PICP95": 0.889344262295082,
+        "MPIW95": 6.414593106400503,
+        "Brier": 0.0081967213114754,
+        "Brier_skill": 0.0
+      },
+      {
+        "lead_days": 2,
+        "n": 244,
+        "NSE": 0.7484775122074964,
+        "MAE": 1.909778324243389,
+        "RMSE": 3.2710458623477128,
+        "CRPS": 1.052847192644908,
+        "PICP90": 0.8360655737704918,
+        "MPIW90": 5.518395457533722,
+        "PICP95": 0.8729508196721312,
+        "MPIW95": 6.336478585339746,
+        "Brier": 0.0081967213114754,
+        "Brier_skill": 0.0
+      },
+      {
+        "lead_days": 3,
+        "n": 244,
+        "NSE": 0.7535474130491651,
+        "MAE": 1.8939557137620333,
+        "RMSE": 3.239121384641703,
+        "CRPS": 1.048801902532208,
+        "PICP90": 0.8401639344262295,
+        "MPIW90": 5.520874549520131,
+        "PICP95": 0.8688524590163934,
+        "MPIW95": 6.341100452564262,
+        "Brier": 0.0081967213114754,
+        "Brier_skill": 0.0
+      },
+      {
+        "lead_days": 4,
+        "n": 244,
+        "NSE": 0.7582344842824607,
+        "MAE": 1.909862400334336,
+        "RMSE": 3.2093698540029436,
+        "CRPS": 1.0569908759829418,
+        "PICP90": 0.8319672131147541,
+        "MPIW90": 5.4440513497872365,
+        "PICP95": 0.8729508196721312,
+        "MPIW95": 6.420874595694835,
+        "Brier": 0.0081967213114754,
+        "Brier_skill": 0.0
+      },
+      {
+        "lead_days": 5,
+        "n": 244,
+        "NSE": 0.7502416210724688,
+        "MAE": 1.9071735440231588,
+        "RMSE": 3.263132488406058,
+        "CRPS": 1.0663804148721543,
+        "PICP90": 0.8401639344262295,
+        "MPIW90": 5.519641452487373,
+        "PICP95": 0.8688524590163934,
+        "MPIW95": 6.410680678668403,
+        "Brier": 0.0081967213114754,
+        "Brier_skill": 0.0
+      },
+      {
+        "lead_days": 6,
+        "n": 244,
+        "NSE": 0.7307193706018325,
+        "MAE": 1.9024137017445693,
+        "RMSE": 3.389318385002261,
+        "CRPS": 1.079657510031628,
+        "PICP90": 0.8401639344262295,
+        "MPIW90": 5.581149402031454,
+        "PICP95": 0.8811475409836066,
+        "MPIW95": 6.42675077197397,
+        "Brier": 0.0081967213114754,
+        "Brier_skill": 0.0
+      },
+      {
+        "lead_days": 7,
+        "n": 244,
+        "NSE": 0.7525847581872462,
+        "MAE": 1.8735136707766584,
+        "RMSE": 3.249328880138436,
+        "CRPS": 1.0639802086391068,
+        "PICP90": 0.8401639344262295,
+        "MPIW90": 5.616554693194534,
+        "PICP95": 0.8688524590163934,
+        "MPIW95": 6.361811661409342,
+        "Brier": 0.0081967213114754,
+        "Brier_skill": 0.0
+      }
+    ]
+  },
+  "probabilistic_calibration": {
+    "model": "DT81",
+    "calibration_issues": 224,
+    "calibration_pairs": 1568,
+    "method": "Empirical normalized residual trajectories; split-conformal diagnostic",
+    "nominal_coverage_achieved": false,
+    "live_ensemble_calibrated": false,
+    "calibration_high_days": 0,
+    "evaluation_high_days": 2,
+    "threshold_m3s": 38.652,
+    "high_flow_detected_days": 0
+  },
+  "satellite_status": {
+    "assimilation_into_live_model": false,
+    "diagnostics_only": true
+  },
+  "limitations": [
+    "No new discharge after 2025-09-22",
+    "Historical GFS fixed-lead forecasts are not an independently verified single-run NWP archive",
+    "DT78/DT81 not transferred to live GFS025 ensemble; avoid double counting error",
+    "Historical interval coverage falls below nominal; zero high-flow Brier skill",
+    "No public flood warnings",
+    "Online source freshness and availability must be checked on each refresh"
+  ]
+}
