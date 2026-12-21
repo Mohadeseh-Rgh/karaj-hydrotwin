@@ -6,6 +6,7 @@
   <title>Karaj HydroTwin | DT69 Research Dashboard</title>
   <link rel="stylesheet" href="dashboard.css">
   <script src="../static/plotly.min.js" defer></script>
+  <script src="dss.js" defer></script>
   <script src="dashboard.js" defer></script>
 </head>
 <body>
@@ -23,6 +24,7 @@
   <button data-page="forecast">Forecast</button>
   <button data-page="performance">Model Performance</button>
   <button data-page="outage">Outage Explorer</button>
+  <button data-page="dss">Management DSS</button>
   <button data-page="import">Data &amp; Provenance</button>
   <a href="../dt68/">Previous DT68 release</a>
 </nav>
@@ -31,6 +33,7 @@
 <section id="overview" class="page" hidden>
   <h2>Executive overview</h2>
   <dl class="kpis"><div><dt>Last observed streamflow date</dt><dd>22 Sep 2025</dd></div><div><dt>Scenario issue date</dt><dd>13 Dec 2026</dd></div><div><dt>Frozen outage cases</dt><dd>13 cases · H1–H7</dd></div></dl>
+  <article class="card"><div class="row"><div><h3>Management DSS · Q142–Q147</h3><p>87.04% high-flow day detection · 72 false alerts · historical replay</p></div><a href="#dss">Explore decision policies</a></div></article>
   <div id="forecastHome"></div>
 </section>
 <section id="forecast" class="page" hidden><h2>Forecast &amp; uncertainty</h2><div id="forecastDetail"></div></section>
@@ -91,6 +94,44 @@
     <p class="note">DT60 terminal masking on 1,820 matched issues. The 447-day all-gauge H7 case missed 5 of 5 recorded high-flow days at the 38.68 m³/s research threshold.</p>
   </article>
 </section>
+<section id="dss" class="page" hidden>
+  <div class="row"><div><h2>Management decision support</h2><p>Q142–Q147 · Sira · One-day historical replay · 30 Sep 2018 – 22 Sep 2025</p></div><span class="tag">Advisory research only</span></div>
+  <p class="note">The historical DSS uses frozen Q131–Q141 forecasts and assumed observation latency. No operational weather verification, live telemetry, public alerts or dam control. The 38.68 m³/s threshold is statistical, not an official flood-warning level.</p>
+  <article class="card">
+    <h3>Decision and monitoring policy</h3>
+    <div class="controls">
+      <label>Missed flow / false alert cost<select id="dssRatio"><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label>
+      <label>Cost per observation group<select id="dssCost"><option value="0">0</option><option value="0.01" selected>0.01</option><option value="0.05">0.05</option><option value="0.1">0.10</option></select></label>
+      <label>Policy<select id="dssPolicy"><option value="auto">Validation-selected (30% budget)</option><option value="baseline">Routine / no extra observations</option><option value="scheduled">Scheduled</option><option value="random">Random</option><option value="risk">Risk-based</option><option value="uncertainty">Uncertainty-based</option><option value="scheduled_flow">Scheduled flow</option><option value="risk_flow">Risk-based flow</option><option value="value">Expected information value</option><option value="all">All sources (upper-resource reference)</option></select></label>
+      <label>Alert rule<select id="dssRule"><option value="auto">Validation-selected</option><option value="point">Point forecast</option><option value="probability">Exceedance probability</option></select></label>
+    </div>
+    <p id="dssChoice" class="note" role="status"></p>
+    <dl class="kpis" id="dssMetrics"></dl>
+    <div class="dss-split">
+      <div><h4>High-flow days detected / missed</h4><div id="dssDetection" class="chart small" aria-label="Detected and missed high-flow days"></div></div>
+      <div><h4>Cost comparison</h4><div id="dssLoss" class="chart small" aria-label="Decision loss and monitoring cost by policy"></div></div>
+    </div>
+    <div class="controls"><button id="dssExport">Download comparison CSV</button></div>
+    <div class="dss-scroll" id="dssTable"></div>
+    <p class="note">All limited-resource policies use 765 attempted queries (30% of 2,550 days). All-source access counts 12,750 queries. Costs are hypothetical dimensionless units. Policy and alert-rule selection used 2016–2018 validation; probability calibration used 2015–2016. The 2018–2025 test was previously inspected.</p>
+  </article>
+  <article class="card">
+    <h3>Management recommendations · default archived policy</h3>
+    <p class="note">Risk-based flow, probability rule, missed-flow cost 4:1, observation cost 0.01. These action totals are for the archived policy only and do not change with the controls above.</p>
+    <dl class="kpis" id="dssActions"></dl>
+    <p class="note">5 of 9 high-flow events detected on at least one high-flow day. This is an offline assessment, not verified warning lead time. The archived probability rule increased detection but also increased false alarms.</p>
+    <div class="dss-steps"><div><strong>Routine monitoring</strong><p>Continue existing measurements.</p></div><div><strong>Request or review</strong><p>Acquire an additional observation or increase monitoring.</p></div><div><strong>Recommend warning</strong><p>Escalate to a human decision-maker and consider a dam review.</p></div></div>
+  </article>
+  <article class="card">
+    <h3>Daily decision explorer</h3>
+    <p class="note">Import <code>Q145_Q146_daily_DSS.csv</code> from the private Q142–Q147 results ZIP. Daily forecasts, observations and recommendations stay in this browser tab. No file is transmitted. The explorer shows the original archived policy, not a new forecast.</p>
+    <div class="controls"><label>Local DSS CSV<input type="file" id="dssFile" accept=".csv,text/csv"></label><label>Target date<input type="date" id="dssDate" disabled></label><button id="dssClear" disabled>Clear daily data</button></div>
+    <p id="dssImportStatus" role="status" class="note">No private daily data loaded.</p>
+    <div id="dssDaily" hidden><dl id="dssDailyMetrics" class="kpis"></dl><p class="note" id="dssDailyDecision"></p><div id="dssDailyPlot" class="chart" aria-label="Observed and predicted historical streamflow"></div></div>
+    <p class="note">Estimated daily volume is discharge integrated over 24 hours at Sira. It is not measured reservoir inflow. Reservoir releases require storage, release and operating constraints that are not in this prototype.</p>
+  </article>
+</section>
+
 <section id="import" class="page" hidden>
   <h2>Data &amp; provenance</h2>
   <article class="card">
@@ -103,5 +144,5 @@
 </section>
 </main>
 </div>
-<footer>Karaj HydroTwin · DT69 · Research-only</footer>
+<footer>Karaj HydroTwin · DT69 + Q142–Q147 DSS · Research-only</footer>
 </body></html>

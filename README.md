@@ -1,5 +1,9 @@
 # Karaj HydroTwin
 
+[**Management DSS (Q142–Q147)**](https://mohadeseh-rgh.github.io/karaj-hydrotwin/dt69/#dss) · [DT82](https://mohadeseh-rgh.github.io/karaj-hydrotwin/dt82/)
+
+The DSS tab adds aggregate 2018–2025 one-day historical replay comparisons, adjustable cost-loss scenarios, validation-selected policies, advisory actions, and browser-only import of the private Q145_Q146_daily_DSS.csv. It does not provide live alerts or reservoir control; no raw discharge series or model weights are published.
+
 [**Launch DT69 Dashboard**](https://mohadeseh-rgh.github.io/karaj-hydrotwin/dt69/) · [DT68](https://mohadeseh-rgh.github.io/karaj-hydrotwin/dt68/)
 
 Explore the watershed upstream of Amir Kabir Dam, station coordinates and the approved frozen R11 research summaries. Karaj HydroTwin studies day-one through day-seven Sira streamflow and uncertainty. The day-seven Q95 threshold is 38.68 m³/s. Historical comparisons are exploratory. Risk-based acquisition remains the development reference.

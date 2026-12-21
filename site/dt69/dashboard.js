@@ -240,7 +240,7 @@ function renderTerrain() {
 function renderSafely(action) {
   Promise.resolve().then(action).catch(e=>{const el=$('appStatus');el.hidden=false;el.className='error';el.textContent=e.message;});
 }
-const pages=['overview','historical','gis','forecast','performance','outage','import'];
+const pages=['overview','historical','gis','forecast','performance','outage','dss','import'];
 function route() {
   if(!data)return;
   const id=location.hash.slice(1);
@@ -255,6 +255,7 @@ function route() {
   if(page==='historical')renderSafely(renderHistory);
   if(page==='performance')renderSafely(renderSkill);
   if(page==='outage')renderSafely(renderOutage);
+  if(page==='dss')renderSafely(renderDss);
   if(page==='gis'&&!$('terrainPlot').hidden)renderSafely(renderTerrain);
   window.scrollTo(0,0);
 }
@@ -304,7 +305,7 @@ function bind() {
   $('resetData').onclick=()=>{
     if(worker)worker.terminate();worker=null;
     for(const id of ['forecastPlot','historyPlot','skillPlot','terrainPlot'])Plotly.purge(id);
-    rowsForExport=[];perfRevision++;applyPrivate({});
+    rowsForExport=[];perfRevision++;applyPrivate({});clearDssPrivate();
     $('file').value='';$('importReport').className='';$('importReport').textContent='Private data cleared from this tab.';
     $('flatMap').click();route();
   };
