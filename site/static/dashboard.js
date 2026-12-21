@@ -223,6 +223,34 @@ async function publicPerformance() {
     $('perfStatus').textContent = 'R11 seven-scenario forecast mean and exploratory policy results. 2,550 unique issue dates and 54 H7 Q95 events.';
   } catch (error) { $('perfStatus').textContent = error.message; }
 }
+async function renderPublicForecast(){
+  if(workspaceReady||!staticRelease||!['overview','forecast'].includes(activeView))return;
+  const chart=$('forecast'),card=chart.closest('section');
+  const title=card.querySelector('h2'),legend=card.querySelector('.legend');
+  title.textContent='Probabilistic Sira streamflow | Today + 7 days';
+  legend.textContent='Checking current forecast · UTC';
+  try{
+    const {snapshot:s,rows}=await KarajDailyForecast.fetchToday();
+    if(!['overview','forecast'].includes(activeView))return;
+    const days=rows.map(r=>r.lead_days),dates=rows.map(r=>r.date);
+    legend.textContent='Issued '+s.issue_date+' UTC · Weather-member Q05–Q95, not calibrated prediction interval · H0 is modeled, not observed · Research only';
+    await renderVisiblePlot('forecast',[
+      {x:days,y:rows.map(r=>r.q05),mode:'lines',line:{width:0},hoverinfo:'skip'},
+      {x:days,y:rows.map(r=>r.q95),mode:'lines',line:{width:0},fill:'tonexty',fillcolor:'rgba(50,175,221,.16)',hoverinfo:'skip'},
+      {x:days,y:rows.map(r=>r.median),customdata:dates,mode:'lines+markers',line:{color:'#42e4d0',width:2.8,dash:'dash'},name:'Median',hovertemplate:'%{customdata}<br>H%{x}: %{y:.2f} m³/s<extra>Median</extra>'}
+    ],{...theme,xaxis:{...theme.xaxis,type:'linear',range:[-.25,7.25],tickmode:'array',tickvals:days,ticktext:dates.map((d,i)=>'H'+i+' · '+d.slice(5)),fixedrange:true},yaxis:{...theme.yaxis,title:'m³/s',automargin:true}});
+    const climate=$('rain').closest('section');climate.querySelector('h2').textContent='Forecast climate conditions';
+    $('soil').previousElementSibling.textContent='Modeled snowmelt (mm)';
+    for(const [id,key,color] of [['rain','precipitation_median_mm','#50a5ef'],['snow','modeled_SWE_mm','#7bd9ee'],['soil','modeled_melt_mm','#42e4a8']]){
+      await renderVisiblePlot(id,[{x:dates,y:rows.map(r=>r[key]),type:id==='rain'?'bar':'scatter',mode:'lines',marker:{color},line:{color,width:2},hovertemplate:'%{x|%d %b %Y}<br>%{y:.2f}<extra></extra>'}],{...theme,margin:{l:44,r:12,t:8,b:32},xaxis:{...theme.xaxis,type:'date',nticks:5,tickformat:'%d %b',automargin:true},yaxis:{...theme.yaxis,nticks:5,automargin:true,rangemode:'tozero'}});
+    }
+  }catch(error){
+    if(!['overview','forecast'].includes(activeView))return;
+    legend.textContent=error.message+' No archived values are shown as current.';
+    await renderVisiblePlot('forecast',[],{...theme,annotations:[{text:'Current forecast unavailable',xref:'paper',yref:'paper',x:.5,y:.5,showarrow:false}]});
+    for(const id of ['rain','snow','soil'])await renderVisiblePlot(id,[],theme);
+  }
+}
 function renderPublic(v) {
   document.querySelector('.grid').hidden = true;
   document.querySelector('.bar').hidden = true;
@@ -231,9 +259,12 @@ function renderPublic(v) {
   $('exportPanel').hidden = true;
   groups.forEach(section => section.hidden = true);
   if (v === 'stations') groups[0].hidden = false;
-  document.querySelector('.layout').hidden = v !== 'stations';
-  $('publicNotice').hidden = !availability[v];
-  if (availability[v]) {
+  const showForecast=staticRelease&&['overview','forecast'].includes(v);
+  if(showForecast){groups[2].hidden=false;groups[3].hidden=false;}
+  document.querySelector('.layout').hidden = v !== 'stations'&&!showForecast;
+  document.querySelector('.layout').classList.toggle('detail',showForecast);
+  $('publicNotice').hidden = !availability[v]||showForecast;
+  if (availability[v]&&!showForecast) {
     const message = document.createElement('p');
     message.textContent = availability[v];
     $('publicNotice').replaceChildren(message);
@@ -251,6 +282,7 @@ function renderPublic(v) {
     }
     $('publicNotice').append(actions);
   }
+  if (showForecast){$('viewDesc').textContent='Weather-driven DT76 research forecast · current UTC day through H7 · no live discharge telemetry';renderPublicForecast();}
   if (v === 'performance') publicPerformance();
 }
 function updateView() {
@@ -289,3 +321,4 @@ async function boot() {
   } catch (error) { $('busy').textContent = error.message; }
 }
 boot();
+if(staticRelease){setInterval(renderPublicForecast,15*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderPublicForecast();});}

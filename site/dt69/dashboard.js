@@ -7,6 +7,7 @@ const navy = '#233746';
 const fmt = (x, n = 3) => Number.isFinite(x) ? x.toFixed(n) : 'N/A';
 const date = s => new Intl.DateTimeFormat('en-GB', {day:'2-digit',month:'short',timeZone:'UTC'}).format(new Date(s + 'T00:00:00Z'));
 const unique = values => [...new Set(values)];
+let liveRows=null,forecastRevision=0;
 let data, page, rowsForExport = [], privateData = {}, worker, perfRevision = 0;
 const cache = new Map();
 function get(name) {
@@ -70,21 +71,39 @@ function forecastSeries() {
     label:mode==='raw'?'DT62 raw median':'DT62 fit-adjusted median',bandLabel:'31-member weather spread (q05–q95)'};
 }
 async function renderForecast() {
-  const mode=$('forecastMode').value;
+  const mode=$('forecastMode').value,revision=++forecastRevision;
   $('replayControls').hidden=mode!=='replay';
-  const s=forecastSeries();
+  let s;
+  if(mode==='online'){
+    $('forecastSubtitle').textContent='Online daily scenario · '+KarajDailyForecast.date()+' to '+KarajDailyForecast.plus(KarajDailyForecast.date(),7)+' (UTC)';
+    $('forecastNote').textContent='Checking current weather-driven forecast…';
+    try{
+      const result=await KarajDailyForecast.fetchToday();
+      if(revision!==forecastRevision||$('forecastMode').value!==mode)return;
+      const a=result.snapshot,r=result.rows;liveRows=r;
+      $('dailyIssue').textContent=date(a.issue_date)+' '+a.issue_date.slice(0,4);
+      s={date:a.issue_date,x:r.map(v=>v.date),mid:r.map(v=>v.median),lo:r.map(v=>v.q05),hi:r.map(v=>v.q95),live:r,generated:a.generated_utc,label:'DT76 daily median',bandLabel:'31-member weather spread (q05–q95)'};
+    }catch(error){
+      if(revision!==forecastRevision)return;
+      liveRows=null;$('dailyIssue').textContent='Pending';
+      $('forecastNote').textContent=error.message+' No archived values are shown as current.';
+      $('forecastExtras').hidden=true;
+      await plot('forecastPlot',[],layout('Streamflow (m³/s)','Target date',{paper_bgcolor:'#fcfefe',plot_bgcolor:'#fcfefe',font:{color:navy},xaxis:{type:'date',range:[KarajDailyForecast.date(),KarajDailyForecast.plus(KarajDailyForecast.date(),7)]},annotations:[{text:'Current forecast unavailable',xref:'paper',yref:'paper',x:.5,y:.5,showarrow:false}]}));
+      return;
+    }
+  }else s=forecastSeries();
   const start=s.past?.[0]?.date??s.date;
   const end=adjustDay(s.x.at(-1),1);
   const blues='#007e84';
-  const label=mode==='replay'?'Historical replay':'Dated research scenario';
-  $('forecastSubtitle').textContent=label+' · Issued '+s.date+' · Seven target days';
+  const label=mode==='online'?'Online daily scenario':mode==='replay'?'Historical replay':'Dated research scenario';
+  $('forecastSubtitle').textContent=label+' · Issued '+s.date+(mode==='online'?' · Today + seven days (UTC)':' · Seven target days');
   const traces=band(s.x,s.lo,s.hi,'rgba(0,126,132,.24)',s.bandLabel);
   if(s.past?.length) traces.push(observedLine(s.past.map(v=>v.date),s.past.map(v=>v.q),'Observations available at issue',{line:{color:navy,width:2.4}}));
   if(s.after) traces.push(observedLine(s.x,s.after,'Subsequent observations',{line:{color:navy,width:2.3,dash:'dash'},
     marker:{color:navy,symbol:'circle-open',size:7}}));
   traces.push(observedLine(s.x,s.mid,s.label,{line:{color:blues,width:3},marker:{color:blues,symbol:'diamond',size:7},
-    customdata:s.x.map((_,i)=>'H'+(i+1)),hovertemplate:'%{customdata} · %{x|%d %b %Y}<br>%{y:.2f} m³/s<extra></extra>'}));
-  const ticks=s.past?.length?[s.past[0].date,s.date,...s.x]:[s.date,...s.x];
+    customdata:s.x.map((_,i)=>'H'+(mode==='online'?i:i+1)),hovertemplate:'%{customdata} · %{x|%d %b %Y}<br>%{y:.2f} m³/s<extra></extra>'}));
+  const ticks=unique(s.past?.length?[s.past[0].date,s.date,...s.x]:[s.date,...s.x]);
   await plot('forecastPlot',traces,layout('Streamflow (m³/s)','Target date',{
     paper_bgcolor:'#fcfefe',plot_bgcolor:'#fcfefe',font:{color:navy,size:11},margin:{l:50,r:13,t:28,b:82},
     legend:{orientation:'h',x:0,y:-.27,font:{size:10}},showlegend:true,
@@ -94,17 +113,31 @@ async function renderForecast() {
       {type:'rect',xref:'x',yref:'paper',x0:s.date,x1:end,y0:0,y1:1,fillcolor:'#e8f3f3',line:{width:0},layer:'below'},
       {type:'line',xref:'x',yref:'paper',x0:s.date,x1:s.date,y0:0,y1:1,line:{color:'#627a86',dash:'dot',width:1}},
     ],
-    annotations:[{xref:'paper',yref:'paper',x:1,y:1.03,xanchor:'right',yanchor:'bottom',text:'H1–H7 forecast window',showarrow:false,font:{color:blues,size:12}}],
+    annotations:[{xref:'paper',yref:'paper',x:1,y:1.03,xanchor:'right',yanchor:'bottom',text:mode==='online'?'H0–H7 forecast window':'H1–H7 forecast window',showarrow:false,font:{color:blues,size:12}}],
   }));
-  if (mode==='replay') {
+  if(revision!==forecastRevision)return;
+  if(mode==='online'){
+    $('forecastNote').textContent='Generated '+s.generated+' · Open-Meteo GFS025 · H0 is modeled, not measured. Weather spread is not a calibrated prediction interval. Last observed Q: '+cutoff+'. Research only.';
+  }else if (mode==='replay') {
     $('forecastNote').textContent='Retrospective archive view. Dashed observations occurred after the issue date and were used for verification.';
   } else if (mode==='analog') {
     $('forecastNote').textContent='Climatological analog scenario. Observation cutoff: '+cutoff+'. No target-day labels are available for this scenario.';
   } else {
     $('forecastNote').textContent='DT62 fixed research snapshot. Observation cutoff: '+cutoff+'. Target-day observations are unavailable. NWP initialization time and forecast skill have not been independently verified.';
   }
-  $('forecastExtras').hidden=page!=='forecast'||!s.r;
+  $('forecastExtras').hidden=page!=='forecast'||!(s.r||s.live);
   if (!$('forecastExtras').hidden) {
+    const headings=$('forecastExtras').querySelectorAll('h4');
+    headings[0].textContent=s.live?'Physical model comparison':'Diagnostic residual interval';
+    $('forecastExtras').querySelector('p').textContent=s.live?'Physical model and corrected forecast median.':'The diagnostic distribution uses its own center. The GFS ensemble spread is shown above.';
+    headings[1].textContent=s.live?'Simulated snow storage and melt':'Simulated snow and soil storage';
+    headings[2].textContent=s.live?'GFS weather median':'GFS weather spread';
+    if(s.live){
+      const r=s.live,dt=layout('Streamflow (m³/s)','Target date',{showlegend:true,xaxis:{type:'date',tickformat:'%d %b',nticks:8}});
+      await plot('diagnosticPlot',[observedLine(s.x,r.map(v=>v.physics_median),'Physics median'),observedLine(s.x,s.mid,'Corrected median',{line:{color:'#ffd197',width:2}})],dt);
+      await plot('storagePlot',[observedLine(s.x,r.map(v=>v.modeled_SWE_mm),'Simulated SWE'),observedLine(s.x,r.map(v=>v.modeled_melt_mm),'Daily snowmelt',{line:{color:'#ffd197',width:2}})],layout('mm','Target date',{showlegend:true,xaxis:{type:'date',tickformat:'%d %b',nticks:8}}));
+      await renderWeather();return;
+    }
     const dt=layout('Streamflow (m³/s)','Target date',{xaxis:{type:'date',tickformat:'%d %b',nticks:7}});
     await plot('diagnosticPlot',[...band(s.x,s.r.map(v=>v.diagnostic_q05),s.r.map(v=>v.diagnostic_q95),'#36e2d943','Residual interval'),
       observedLine(s.x,s.r.map(v=>v.diagnostic_median),'Diagnostic center')],dt);
@@ -115,6 +148,12 @@ async function renderForecast() {
   }
 }
 async function renderWeather() {
+  if($('forecastMode').value==='online'){
+    if(!liveRows)return;
+    const key=$('weatherVariable').value,field=key==='precipitation'?'precipitation_median_mm':'temperature_median_C';
+    await plot('weatherPlot',[{x:liveRows.map(r=>r.date),y:liveRows.map(r=>r[field]),type:key==='precipitation'?'bar':'scatter',mode:'lines+markers',marker:{color:teal},name:'Weather median'}],layout(key==='precipitation'?'Precipitation (mm)':'Temperature (°C)','GFS target date'));
+    return;
+  }
   const rows=(await get('weather')).filter(r=>r.date>issue);
   const key=$('weatherVariable').value;
   await plot('weatherPlot',rows.map(r=>({type:'box',name:date(r.date),y:r[key],
@@ -268,7 +307,7 @@ function applyPrivate(next) {
   $('residualsOption').disabled=!next.pairs;
   if(!next.daily&&$('resolution').value==='daily')$('resolution').value='monthly';
   if(next.replay)options('replayDate',Object.keys(next.replay).sort().reverse(),'2025-09-15');
-  else if($('forecastMode').value==='replay')$('forecastMode').value='fit_adjusted';
+  else if($('forecastMode').value==='replay')$('forecastMode').value='online';
   if(!next.pairs&&['pairs','residuals'].includes($('perfView').value))$('perfView').value='density';
   $('resetData').disabled=!Object.keys(next).length;
 }
@@ -321,5 +360,7 @@ async function boot(){
     ['Colab package SHA-256','becfd8e0d7dc933088c255a17033bedbb12dc8ba32903d0132cc57e26a816682'],
     ['High-flow reference','38.68 m³/s statistical threshold'],['Forecast verification','No target-day observations after the archive cutoff']]);
   bind();$('appStatus').hidden=true;route();
+  const refresh=()=>{if(['overview','forecast'].includes(page)&&$('forecastMode').value==='online')renderSafely(renderForecast);};
+  setInterval(refresh,15*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
 }
 renderSafely(boot);
