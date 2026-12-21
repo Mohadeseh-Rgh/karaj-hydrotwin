@@ -8,6 +8,7 @@
   <script src="../static/plotly.min.js" defer></script>
   <script src="dss.js" defer></script>
   <script src="dashboard.js" defer></script>
+  <script src="../static/daily-forecast.js" defer></script>
 </head>
 <body>
 <header class="hero"><div>
@@ -32,13 +33,13 @@
 <p id="appStatus" role="status">Loading the verified public snapshot…</p>
 <section id="overview" class="page" hidden>
   <h2>Executive overview</h2>
-  <dl class="kpis"><div><dt>Last observed streamflow date</dt><dd>22 Sep 2025</dd></div><div><dt>Scenario issue date</dt><dd>13 Dec 2026</dd></div><div><dt>Frozen outage cases</dt><dd>13 cases · H1–H7</dd></div></dl>
+  <dl class="kpis"><div><dt>Last observed streamflow date</dt><dd>22 Sep 2025</dd></div><div><dt>Archived DT62 scenario</dt><dd>13 Dec 2026</dd></div><div><dt>Frozen outage cases</dt><dd>13 cases · H1–H7</dd></div></dl>
   <article class="card"><div class="row"><div><h3>Management DSS · Q142–Q147</h3><p>87.04% high-flow day detection · 72 false alerts · historical replay</p></div><a href="#dss">Explore decision policies</a></div></article>
-  <div id="forecastHome"></div>
+  <article class="card" data-daily-forecast><div class="row"><div><h3>Daily online streamflow forecast · Sira</h3><p data-window></p><p class="note" data-fresh role="status">Checking current forecast…</p></div><button type="button" data-refresh>Refresh</button></div><div data-results hidden style="overflow-x:auto"><table><thead><tr><th>Lead</th><th>Date (UTC)</th><th>Median Q</th><th>Q05</th><th>Q95</th><th>Rain (mm)</th><th>Snowmelt (mm)</th></tr></thead><tbody></tbody></table></div><p class="note">Q in m³/s. H0 is modeled full-day flow, not a measurement. Weather spread is not a calibrated interval. Last observed Q: 22 Sep 2025.</p><a href="../dt82/">Open live chart, source status &amp; validation</a></article><div id="forecastHome"></div>
 </section>
-<section id="forecast" class="page" hidden><h2>Forecast &amp; uncertainty</h2><div id="forecastDetail"></div></section>
+<section id="forecast" class="page" hidden><h2>Forecast &amp; uncertainty</h2><article class="card" data-daily-forecast><div class="row"><div><h3>Daily online streamflow forecast · Sira</h3><p data-window></p><p class="note" data-fresh role="status">Checking current forecast…</p></div><button type="button" data-refresh>Refresh</button></div><div data-results hidden style="overflow-x:auto"><table><thead><tr><th>Lead</th><th>Date (UTC)</th><th>Median Q</th><th>Q05</th><th>Q95</th><th>Rain (mm)</th><th>Snowmelt (mm)</th></tr></thead><tbody></tbody></table></div><p class="note">Q in m³/s. H0 is modeled full-day flow, not a measurement. Weather spread is not a calibrated interval. Last observed Q: 22 Sep 2025.</p><a href="../dt82/">Open live chart, source status &amp; validation</a></article><h3>Archived research scenarios</h3><div id="forecastDetail"></div></section>
 <article id="forecastCard" class="card" hidden>
-  <div class="row"><div><h3>Karaj River | Sira hydrometric station</h3><p id="forecastSubtitle">Dated seven-day streamflow scenario</p></div>
+  <div class="row"><div><h3>Karaj River | Sira hydrometric station</h3><p id="forecastSubtitle">Archived dated seven-day streamflow scenario</p></div>
   <label>Scenario<select id="forecastMode"><option value="fit_adjusted">DT62 · fit-adjusted</option><option value="raw">DT62 · raw</option><option value="analog">DT63 · climate analog</option><option id="replayOption" value="replay" disabled>R11 · historical replay (private import)</option></select></label></div>
   <div class="controls" id="replayControls" hidden><label>Issue date<select id="replayDate"></select></label></div>
   <div class="chart light" id="forecastPlot" aria-label="Sira seven-day forecast chart"></div>
