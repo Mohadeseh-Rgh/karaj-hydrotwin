@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>دوقلوی دیجیتال کرج – داشبورد پژوهشی DT69</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="../static/plotly.min.js" defer></script>
+  <script src="dss.js" defer></script>
+  <script src="daily-forecast.js" defer></script>
+  <script src="dashboard.js?v=live2" defer></script>
+  <style>.chart{direction:ltr} input[type=date], input[type=file]{direction:ltr} code{direction:ltr;unicode-bidi:isolate}</style>
+</head>
+<body>
+<header class="hero"><div>
+  <span class="brand">KAHT</span>
+  <h1>دوقلوی دیجیتال رودخانه کرج</h1>
+  <p>حوضه آبریز امیرکبیر · پژوهش هیدرولوژیکی و پشتیبانی تصمیم‌گیری</p>
+  <span class="tag">نسخه پژوهشی · بدون هشدار زنده سیلاب</span>
+</div></header>
+<div class="shell">
+<nav aria-label="منوی داشبورد">
+  <button data-page="overview">نمای کلی</button>
+  <button data-page="historical">داده‌های تاریخی</button>
+  <button data-page="gis">GIS و توپوگرافی</button>
+  <button data-page="forecast">پیش‌بینی</button>
+  <button data-page="performance">عملکرد مدل</button>
+  <button data-page="outage">بررسی فقدان داده</button>
+  <button data-page="dss">سامانه پشتیبان تصمیم مدیریتی</button>
+  <button data-page="import">داده‌ها و منشأ</button>
+  <a href="../dt68/">نسخه قبلی DT68</a>
+</nav>
+<main>
+<p id="appStatus" role="status">در حال بارگیری داده‌های عمومی تأییدشده…</p>
+<section id="overview" class="page" hidden>
+  <h2>نمای کلی مدیریتی</h2>
+  <dl class="kpis"><div><dt>آخرین تاریخ دبی مشاهداتی</dt><dd>۲۲ سپتامبر ۲۰۲۵</dd></div><div><dt>تاریخ صدور سناریو</dt><dd id="dailyIssue">در حال بررسی…</dd></div><div><dt>سناریوهای ثابت فقدان داده</dt><dd>۱۳ سناریو · H1–H7</dd></div></dl>
+  <article class="card"><div class="row"><div><h3>پشتیبانی تصمیم مدیریتی · Q142–Q147</h3><p>تشخیص ۸۷٫۰۴٪ روزهای پردبی · ۷۲ هشدار اشتباه · بازآزمایی تاریخی</p></div><a href="#dss">بررسی سیاست‌های تصمیم‌گیری</a></div></article>
+  <div id="forecastHome"></div>
+</section>
+<section id="forecast" class="page" hidden><h2>پیش‌بینی و عدم قطعیت</h2><div id="forecastDetail"></div></section>
+<article id="forecastCard" class="card" hidden>
+  <div class="row"><div><h3>رودخانه کرج – ایستگاه هیدرومتری سیراء</h3><p id="forecastSubtitle">سناریوی روزانه دبی</p></div>
+  <label>سناریو<select id="forecastMode"><option value="online" selected>DT76 · پیش‌بینی آنلاین روزانه</option><option value="fit_adjusted">DT62 · اصلاح‌شده</option><option value="raw">DT62 · خام</option><option value="analog">DT63 · آنالوگ اقلیمی</option><option id="replayOption" value="replay" disabled>R11 · بازآزمایی تاریخی (ورود خصوصی)</option></select></label></div>
+  <div class="controls" id="replayControls" hidden><label>تاریخ صدور<select id="replayDate"></select></label></div>
+  <div class="chart light" id="forecastPlot" aria-label="نمودار پیش‌بینی روزانه سیراء"></div>
+  <p class="note" id="forecastNote"></p>
+  <div class="controls"><button id="forecastPng">خروجی PNG</button><button id="forecastSvg">خروجی SVG</button></div>
+  <div id="forecastExtras" hidden>
+    <h4>بازه تشخیصی خطا</h4><p class="note">توزیع تشخیصی مرکز مستقل خود را دارد. دامنه اعضای GFS در بالا نمایش داده شده است.</p><div id="diagnosticPlot" class="chart small"></div>
+    <h4>ذخیره شبیه‌سازی‌شده برف و خاک</h4><div id="storagePlot" class="chart small"></div>
+    <h4>دامنه پیش‌بینی هواشناسی GFS</h4><label>متغیر هواشناسی<select id="weatherVariable"><option value="precipitation">بارش (میلی‌متر)</option><option value="temperature">دما (درجه سلسیوس)</option></select></label><div id="weatherPlot" class="chart small"></div>
+  </div>
+</article>
+<section id="historical" class="page" hidden>
+  <h2>مشاهدات تاریخی و اقلیم</h2>
+  <article class="card">
+    <div class="controls">
+      <label>ایستگاه<select id="station"><option value="Sira">سیراء</option><option value="Morud">مرود</option><option value="Nashtarud">نشتارود</option></select></label>
+      <label>تفکیک زمانی<select id="resolution"><option value="monthly">ماهانه</option><option value="yearly">سال آبی</option><option id="dailyOption" value="daily" disabled>روزانه (ورود خصوصی)</option></select></label>
+      <label>متغیر<select id="historyVariable"></select></label>
+      <label>از تاریخ<input id="historyFrom" type="date" value="1989-01-01"></label>
+      <label>تا تاریخ<input id="historyTo" type="date" value="2025-09-22"></label>
+    </div>
+    <div id="historyPlot" class="chart"></div>
+    <p class="note" id="historyStatus" role="status"></p>
+    <div class="controls"><button id="historyCsv">دریافت CSV فیلترشده</button><button id="historyPng">خروجی PNG</button></div>
+  </article>
+</section>
+<section id="gis" class="page" hidden>
+  <h2>حوضه آبریز امیرکبیر</h2>
+  <article class="card">
+    <div class="controls"><button id="flatMap">تصویر توپوگرافی</button><button id="terrainMode" disabled>زمین سه‌بعدی (ورود خصوصی)</button></div>
+    <p class="note">نقشه سایه‌روشن تأییدشده پروژه. برای چرخش زمین سه‌بعدی کوپرنیک، بسته DT69 را وارد کنید. بزرگ‌نمایی قائم ارتفاع ۲٫۵ برابر است. لایه‌های ایستگاه، حوضه و آبراهه نیازمند کنترل مستقل مختصات هستند.</p>
+    <img id="relief" class="relief" src="../static/assets/KAHT_AmirKabir_Watershed_Relief.png" alt="نقشه سایه‌روشن حوضه آبریز امیرکبیر" width="2880" height="1620">
+    <div id="terrainPlot" class="chart terrain" hidden></div>
+  </article>
+</section>
+<section id="performance" class="page" hidden>
+  <h2>عملکرد مدل</h2>
+  <article class="card">
+    <div class="controls"><label>مدل<select id="perfModel"></select></label><label>سناریو<select id="perfCase"></select></label><label>افق پیش‌بینی<select id="perfLead"></select></label>
+      <label>تحلیل تشخیصی<select id="perfView"><option value="density">چگالی مشاهداتی و پیش‌بینی‌شده</option><option value="histogram">هیستوگرام خطا</option><option value="reliability">قابلیت اطمینان</option><option value="quantiles">مقایسه Q–Q</option><option value="acf">خودهمبستگی خطا</option><option value="month">عملکرد ماهانه</option><option value="regime">عملکرد رژیم جریان</option><option value="season">عملکرد فصلی</option><option value="year">عملکرد سال آبی</option><option value="pairs" id="pairsOption" disabled>زوج‌های روزانه (ورود خصوصی)</option><option value="residuals" id="residualsOption" disabled>خطاهای روزانه (ورود خصوصی)</option></select></label>
+    </div>
+    <dl id="skillMetrics" class="kpis"></dl>
+    <div id="skillPlot" class="chart"></div><p id="skillStatus" class="note" role="status"></p>
+    <p class="note">آزمون تاریخی استفاده‌شده مجدد. خطا برابر پیش‌بینی منهای مشاهده است. PBIAS = 100 × sum(error) / sum(observed). روش‌های R11، شبیه‌سازی DT61 با هواشناسی تحقق‌یافته و سناریوهای DT62 پروتکل‌های متفاوتی دارند.</p>
+    <details><summary>مقایسه مدل‌ها و داده‌های هواشناسی</summary><div id="modelComparison"></div></details>
+  </article>
+</section>
+<section id="outage" class="page" hidden>
+  <h2>بررسی فقدان داده</h2>
+  <article class="card">
+    <div class="controls"><label>سناریوی ذخیره‌شده<select id="outageCase"></select></label><label>شاخص<select id="outageMeasure"><option>NSE</option><option>MAE</option><option>CRPS</option><option value="coverage">پوشش</option><option value="misses">موارد عدم تشخیص</option></select></label></div>
+    <div id="outagePlot" class="chart"></div><div id="outageHeat" class="chart terrain"></div>
+    <p class="note">پوشاندن داده‌های انتهایی DT60 در ۱۸۲۰ تاریخ صدور مشترک. سناریوی فقدان تمام ایستگاه‌ها به مدت ۴۴۷ روز در افق H7، هر پنج روز پردبی ثبت‌شده در آستانه پژوهشی ۳۸٫۶۸ مترمکعب بر ثانیه را از دست داده است.</p>
+  </article>
+</section>
+<section id="dss" class="page" hidden>
+  <div class="row"><div><h2>پشتیبانی تصمیم مدیریتی</h2><p>Q142–Q147 · سیراء · بازآزمایی تاریخی یک‌روزه · ۳۰ سپتامبر ۲۰۱۸ تا ۲۲ سپتامبر ۲۰۲۵</p></div><span class="tag">صرفاً مشاوره پژوهشی</span></div>
+  <p class="note">سامانه تاریخی پشتیبان تصمیم از پیش‌بینی‌های ثابت Q131–Q141 و تأخیر فرضی مشاهدات استفاده می‌کند. راستی‌آزمایی عملیاتی هواشناسی، تله‌متری زنده، هشدار عمومی یا کنترل سد ندارد. آستانه ۳۸٫۶۸ مترمکعب بر ثانیه آماری است، نه آستانه رسمی هشدار سیلاب.</p>
+  <article class="card">
+    <h3>سیاست تصمیم‌گیری و پایش</h3>
+    <div class="controls">
+      <label>نسبت هزینه عدم تشخیص دبی بالا به هشدار اشتباه<select id="dssRatio"><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label>
+      <label>هزینه هر گروه مشاهدات<select id="dssCost"><option value="0">0</option><option value="0.01" selected>0.01</option><option value="0.05">0.05</option><option value="0.1">0.10</option></select></label>
+      <label>سیاست<select id="dssPolicy"><option value="auto">منتخب اعتبارسنجی (بودجه ۳۰٪)</option><option value="baseline">پایش عادی / بدون مشاهدات تکمیلی</option><option value="scheduled">زمان‌بندی‌شده</option><option value="random">تصادفی</option><option value="risk">مبتنی بر ریسک</option><option value="uncertainty">مبتنی بر عدم قطعیت</option><option value="scheduled_flow">پایش زمان‌بندی‌شده دبی</option><option value="risk_flow">پایش دبی مبتنی بر ریسک</option><option value="value">ارزش مورد انتظار اطلاعات</option><option value="all">تمام منابع (مرجع حداکثر منابع)</option></select></label>
+      <label>قاعده پیشنهاد هشدار<select id="dssRule"><option value="auto">منتخب اعتبارسنجی</option><option value="point">پیش‌بینی نقطه‌ای</option><option value="probability">احتمال عبور از آستانه</option></select></label>
+    </div>
+    <p id="dssChoice" class="note" role="status"></p>
+    <dl class="kpis" id="dssMetrics"></dl>
+    <div class="dss-split">
+      <div><h4>روزهای پردبی شناسایی‌شده و از دست‌رفته</h4><div id="dssDetection" class="chart small" aria-label="روزهای پردبی شناسایی‌شده و از دست‌رفته"></div></div>
+      <div><h4>مقایسه هزینه‌ها</h4><div id="dssLoss" class="chart small" aria-label="زیان تصمیم و هزینه پایش بر اساس سیاست"></div></div>
+    </div>
+    <div class="controls"><button id="dssExport">دریافت CSV مقایسه سیاست‌ها</button></div>
+    <div class="dss-scroll" id="dssTable"></div>
+    <p class="note">همه سیاست‌های دارای منابع محدود ۷۶۵ درخواست (۳۰٪ از ۲۵۵۰ روز) دارند. دسترسی به تمام منابع شامل ۱۲۷۵۰ درخواست است. هزینه‌ها فرضی و بدون واحد هستند. انتخاب سیاست و قاعده هشدار بر پایه اعتبارسنجی ۲۰۱۶–۲۰۱۸ و واسنجی احتمال بر پایه ۲۰۱۵–۲۰۱۶ انجام شده است. آزمون ۲۰۱۸–۲۰۲۵ قبلاً بررسی شده است.</p>
+  </article>
+  <article class="card">
+    <h3>پیشنهادهای مدیریتی · سیاست پیش‌فرض آرشیوشده</h3>
+    <p class="note">پایش دبی مبتنی بر ریسک، قاعده احتمالی، نسبت هزینه عدم تشخیص ۴ به ۱، هزینه مشاهده ۰٫۰۱. مجموع این اقدامات فقط مربوط به سیاست آرشیوشده است و با تنظیمات بالا تغییر نمی‌کند.</p>
+    <dl class="kpis" id="dssActions"></dl>
+    <p class="note">۵ رخداد از ۹ رخداد پردبی در دست‌کم یک روز پردبی شناسایی شده‌اند. این ارزیابی آفلاین است، نه زمان پیش‌آگاهی تأییدشده. قاعده احتمالی آرشیوشده تشخیص را افزایش داده، اما هشدارهای اشتباه را نیز بیشتر کرده است.</p>
+    <div class="dss-steps"><div><strong>پایش عادی</strong><p>ادامه اندازه‌گیری‌های معمول.</p></div><div><strong>درخواست اطلاعات یا بررسی</strong><p>دریافت مشاهده تکمیلی یا افزایش پایش.</p></div><div><strong>پیشنهاد هشدار</strong><p>ارجاع به تصمیم‌گیر انسانی و بررسی وضعیت سد.</p></div></div>
+  </article>
+  <article class="card">
+    <h3>بررسی تصمیم‌های روزانه</h3>
+    <p class="note">فایل <code>Q145_Q146_daily_DSS.csv</code> را از ZIP خصوصی نتایج Q142–Q147 وارد کنید. پیش‌بینی‌ها، مشاهدات و پیشنهادهای روزانه در همین برگه باقی می‌مانند و هیچ فایلی ارسال نمی‌شود. این بخش سیاست آرشیوشده اصلی را نمایش می‌دهد، نه پیش‌بینی جدید.</p>
+    <div class="controls"><label>فایل CSV محلی DSS<input type="file" id="dssFile" accept=".csv,text/csv"></label><label>تاریخ هدف<input type="date" id="dssDate" disabled></label><button id="dssClear" disabled>پاک کردن داده‌های روزانه</button></div>
+    <p id="dssImportStatus" role="status" class="note">هیچ داده روزانه خصوصی بارگیری نشده است.</p>
+    <div id="dssDaily" hidden><dl id="dssDailyMetrics" class="kpis"></dl><p class="note" id="dssDailyDecision"></p><div id="dssDailyPlot" class="chart" aria-label="دبی تاریخی مشاهداتی و پیش‌بینی‌شده"></div></div>
+    <p class="note">حجم روزانه برآوردی حاصل انتگرال‌گیری دبی در ۲۴ ساعت در سیراء است، نه ورودی اندازه‌گیری‌شده مخزن. تصمیم رهاسازی نیازمند ذخیره مخزن، رهاسازی و محدودیت‌های بهره‌برداری است که در این نسخه وجود ندارد.</p>
+  </article>
+</section>
+
+<section id="import" class="page" hidden>
+  <h2>داده‌ها و منشأ</h2>
+  <article class="card">
+    <h3>باز کردن داده‌های پژوهشی خصوصی در این دستگاه</h3>
+    <p class="note">فایل ZIP مدل DT69، فایل CSV روزانه ایستگاه یا GeoJSON با مختصات WGS84 را باز کنید. اعتبارسنجی در مرورگر انجام می‌شود و داده‌ها در همین برگه باقی می‌مانند. برای حذف، صفحه را بازخوانی یا داده‌ها را پاک کنید.</p>
+    <div class="controls"><label>فایل پژوهشی محلی<input id="file" type="file" accept=".zip,.csv,.geojson"></label><button id="resetData" disabled>پاک کردن داده‌های خصوصی</button></div>
+    <p id="importReport" role="status">فایل محلی انتخاب نشده است.</p>
+    <dl id="provenance" class="facts"></dl>
+  </article>
+</section>
+</main>
+</div>
+<footer>دوقلوی دیجیتال کرج · DT69 + Q142–Q147 DSS · صرفاً پژوهشی</footer>
+</body></html>
